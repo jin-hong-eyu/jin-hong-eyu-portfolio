@@ -9,10 +9,10 @@
     content="Portfolio of Jin Hong Eyu, a Sydney-based junior Marketing &amp; MarTech creative turning ideas into clear, useful marketing content and systems."
   />
 
-  <!-- Starter SVG Favicon (optional — keep or replace at Gate 2) -->
+  <!-- Reuse starter SVG favicon from v2 package (assets/images/favicon.svg) -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-  <!-- Open Graph & Twitter Metadata (using local og-image path until live URL is approved at Gate 4) -->
+  <!-- Open Graph & Twitter Metadata (local og-image path until live URL is approved at Gate 4) -->
   <!-- TODO (Gate 4 — after GitHub Pages URL is confirmed): update og:url, og:image, and twitter:image to full https:// URLs. -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_AU" />
@@ -78,7 +78,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Subtle paper grain overlay that never blocks clicks */
+    /* Subtle paper grain overlay that never blocks pointer interactions */
     .paper-grain {
       position: fixed;
       inset: 0;
@@ -99,7 +99,7 @@
       outline-offset: 3px;
     }
 
-    /* Lightbox visibility states and transition */
+    /* Lightbox visibility states and smooth transition */
     #lightbox {
       transition: opacity 200ms ease, visibility 200ms ease;
     }
@@ -141,7 +141,7 @@
     Skip to main content
   </a>
 
-  <!-- Sticky Top Navigation (valid Tailwind v3 opacity utilities used throughout) -->
+  <!-- Sticky Top Navigation (v3.1 order: Solo Cover -> Work -> Skills -> Climax -> Timeline -> Contact) -->
   <header class="sticky top-0 z-30 border-b border-ink/15 bg-paper/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
       <!-- Brand / Name -->
@@ -154,13 +154,12 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation Links (locked v2 01–11 map) -->
+      <!-- Desktop Navigation Links (locked v3.1 01–11 map) -->
       <nav aria-label="Primary navigation" class="hidden items-center gap-5 lg:flex">
-        <a href="#board-02" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">02 Journey</a>
-        <a href="#board-03" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">03 Skills</a>
-        <a href="#board-04" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">04–06 Cases</a>
-        <a href="#board-07" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">07–09 Recognition</a>
-        <a href="#board-10" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">10 Tools</a>
+        <a href="#board-02" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">02–04 Work</a>
+        <a href="#board-05" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">05 Skills</a>
+        <a href="#board-06" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">06–09 Recognition</a>
+        <a href="#board-10" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">10 Journey</a>
         <a href="#board-11" class="rounded-full bg-accent px-4 py-2 font-sans text-xs font-medium text-surface transition-colors hover:bg-accentDark">
           11 Contact
         </a>
@@ -179,19 +178,19 @@
       </button>
     </div>
 
-    <!-- Mobile Navigation Drawer (locked v2 01–11 map) -->
+    <!-- Mobile Navigation Drawer (locked v3.1 01–11 map) -->
     <nav id="mobileMenu" aria-label="Mobile navigation" class="hidden border-t border-ink/15 bg-surface px-5 py-4 lg:hidden">
       <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         <a href="#board-01" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">01 Cover</a>
-        <a href="#board-02" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">02 Journey</a>
-        <a href="#board-03" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">03 Skills</a>
+        <a href="#board-02" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">02 FlowsGo</a>
+        <a href="#board-03" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">03 Global Pathways</a>
         <a href="#board-04" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">04 EWA</a>
-        <a href="#board-05" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">05 FlowsGo</a>
-        <a href="#board-06" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">06 Global Pathways</a>
-        <a href="#board-07" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">07 Parliament</a>
-        <a href="#board-08" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">08 WSU Proof</a>
-        <a href="#board-09" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">09 WSU Video</a>
-        <a href="#board-10" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">10 Tools &amp; Ed</a>
+        <a href="#board-05" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">05 Skills &amp; Tools</a>
+        <a href="#board-06" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">06 Parliament</a>
+        <a href="#board-07" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">07 WSU Proof</a>
+        <a href="#board-08" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">08 WSU Video</a>
+        <a href="#board-09" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">09 Education</a>
+        <a href="#board-10" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">10 Journey</a>
         <a href="#board-11" class="mobile-nav-link rounded-lg bg-accent px-3 py-2.5 font-mono text-xs font-medium text-surface hover:bg-accentDark">11 Contact</a>
       </div>
     </nav>
@@ -201,8 +200,9 @@
   <main id="main-content" class="mx-auto max-w-6xl px-5 sm:px-8">
 
     <!-- ===================================================================== -->
-    <!-- 01 COVER PROMISE                                                      -->
+    <!-- 01 COVER PROMISE (SOLO — TYPOGRAPHIC, NO GROUP/CERTIFICATE/CLAIMS)    -->
     <!-- ===================================================================== -->
+    <!-- TODO (Optional, Gate 2): If Hong supplies a real solo portrait (e.g., assets/images/jin-hong-eyu-portrait-YYYY-MM-DD.jpg, 4:5 portrait, 1000x1250 px, <= 250 KB), add it beside the headline. NEVER crop from the group photo, redraw, or use stock/AI imagery. -->
     <section id="board-01" aria-labelledby="heading-board-01" class="border-b border-ink/15 py-16 sm:py-24 lg:py-28">
       <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-4">
         <div class="flex items-center gap-3">
@@ -225,16 +225,16 @@
             Turning ideas into <span class="italic text-accent">clear, useful</span> marketing content and systems.
           </h1>
           <p class="mt-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            I am a Sydney-based junior Marketing &amp; MarTech creative in the final year of my Bachelor of Business at Western Sydney University. I focus on the practical side of modern marketing: designing clean brand assets, editing short-form video, reviewing campaign performance to guide next steps, and keeping team files and workflows structured.
+            Final-year Bachelor of Business student in Marketing &amp; MarTech at Western Sydney University, focused on practical brand content, short-form video, ad performance review, and structured team workflows.
           </p>
 
-          <!-- Primary CTA Buttons -->
-          <div class="mt-9 flex flex-wrap items-center gap-4">
+          <!-- Primary CTA & Profile Actions (solo cover — no certificate or recognition claims) -->
+          <div class="mt-9 flex flex-wrap items-center gap-3.5">
             <a
-              href="#board-04"
+              href="#board-02"
               class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-accentDark"
             >
-              <span>View Case Studies</span>
+              <span>View Work</span>
               <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -245,32 +245,47 @@
             >
               <span>Contact Me</span>
             </a>
+            <a
+              href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              <span>LinkedIn</span>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           </div>
         </div>
 
-        <!-- Editorial Summary Index Card -->
+        <!-- Editorial Index of What's Ahead (labels distinguish FlowsGo Campaign, GP Experience, EWA Project) -->
         <aside class="lg:col-span-4" aria-label="Portfolio index">
           <div class="rounded-2xl border border-ink/15 bg-surface p-6">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">Portfolio Index</p>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">What&rsquo;s Ahead</p>
             <ol class="mt-4 space-y-2.5 border-t border-ink/10 pt-4 text-sm">
               <li class="flex items-center justify-between gap-3">
-                <a href="#board-02" class="text-ink transition-colors hover:text-accent">Journey Map (2023–2026)</a>
+                <a href="#board-02" class="text-ink transition-colors hover:text-accent">Campaign &mdash; FlowsGo</a>
                 <span class="font-mono text-xs text-muted">02</span>
               </li>
               <li class="flex items-center justify-between gap-3">
-                <a href="#board-03" class="text-ink transition-colors hover:text-accent">Skills &amp; Proof Outputs</a>
+                <a href="#board-03" class="text-ink transition-colors hover:text-accent">Experience &mdash; Global Pathways</a>
                 <span class="font-mono text-xs text-muted">03</span>
               </li>
               <li class="flex items-center justify-between gap-3">
-                <a href="#board-04" class="text-ink transition-colors hover:text-accent">Case Studies (EWA, FlowsGo, GP)</a>
-                <span class="font-mono text-xs text-muted">04–06</span>
+                <a href="#board-04" class="text-ink transition-colors hover:text-accent">Project &mdash; EWA</a>
+                <span class="font-mono text-xs text-muted">04</span>
               </li>
               <li class="flex items-center justify-between gap-3">
-                <a href="#board-07" class="text-ink transition-colors hover:text-accent">Recognition &amp; Invitation</a>
-                <span class="font-mono text-xs text-muted">07–09</span>
+                <a href="#board-05" class="text-ink transition-colors hover:text-accent">Skills &amp; Core Toolkit</a>
+                <span class="font-mono text-xs text-muted">05</span>
               </li>
               <li class="flex items-center justify-between gap-3">
-                <a href="#board-10" class="text-ink transition-colors hover:text-accent">Tools &amp; Education</a>
+                <a href="#board-06" class="text-ink transition-colors hover:text-accent">Recognition &amp; Academic Proof</a>
+                <span class="font-mono text-xs text-muted">06–09</span>
+              </li>
+              <li class="flex items-center justify-between gap-3">
+                <a href="#board-10" class="text-ink transition-colors hover:text-accent">Journey Map (2023–2026)</a>
                 <span class="font-mono text-xs text-muted">10</span>
               </li>
               <li class="flex items-center justify-between gap-3">
@@ -284,270 +299,18 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 02 JOURNEY MAP 2023–2026                                              -->
+    <!-- 02 CAMPAIGN — FLOWSGO (SOLE CAMPAIGN BOARD IN PORTFOLIO)              -->
     <!-- ===================================================================== -->
     <section id="board-02" aria-labelledby="heading-board-02" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div class="mb-3 flex items-center gap-3">
             <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">02</span>
             <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Journey Map 2023–2026</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Campaign</span>
           </div>
           <h2 id="heading-board-02" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            How my foundation has been built
-          </h2>
-        </div>
-        <p class="max-w-md text-sm leading-relaxed text-muted">
-          A factual timeline of the workplaces and community roles that shaped my communication, content creation, and operational habits.
-        </p>
-      </div>
-
-      <!-- Visual Timeline Map -->
-      <div class="relative mt-10">
-        <!-- Vertical guide line on mobile/tablet, horizontal line on large screens -->
-        <div class="absolute bottom-6 left-4 top-6 w-px bg-ink/15 lg:hidden" aria-hidden="true"></div>
-        <div class="hidden lg:block lg:absolute lg:left-0 lg:right-0 lg:top-5 lg:h-px lg:bg-ink/15" aria-hidden="true"></div>
-
-        <ol class="grid gap-6 lg:grid-cols-5 lg:gap-5">
-          <!-- Stop 1 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">2023 Onwards</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Lingo / Alphabet</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Early foundation building workplace reliability, clear communication, and everyday customer-facing habits.
-              </p>
-            </div>
-          </li>
-
-          <!-- Stop 2 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Sep–Dec 2024</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Global Pathways</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Handled student and parent enquiries, prepared and organised documents, and communicated bilingually.
-              </p>
-            </div>
-          </li>
-
-          <!-- Stop 3 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Dec 2025–Feb 2026</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">FlowsGo</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Created branded social content, reviewed Meta Ads performance, and supported customer consultation.
-              </p>
-            </div>
-          </li>
-
-          <!-- Stop 4 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Apr 2026–Present</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">EWA</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Contributed event content creation for Hair Freedom EXPO, recognised with a NSW Parliament Certificate of Appreciation.
-              </p>
-            </div>
-          </li>
-
-          <!-- Stop 5 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ink bg-accent lg:left-0 lg:top-3" aria-hidden="true"></span>
-            <div class="flex h-full flex-col rounded-2xl border border-accent/35 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Aug 2026–Present</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Montefiore</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Current role alongside final-year university study, maintaining dependable service, organisation, and teamwork.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 03 SKILLS BY CAPABILITY, WITH PROOF OUTPUTS                           -->
-    <!-- ===================================================================== -->
-    <section id="board-03" aria-labelledby="heading-board-03" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">03</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Skills by Capability</span>
-          </div>
-          <h2 id="heading-board-03" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Practical capabilities paired with concrete outputs
-          </h2>
-        </div>
-        <p class="max-w-md text-sm leading-relaxed text-muted">
-          Every tool listed here is tied directly to the kind of real deliverable I produce with it.
-        </p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <!-- Capability 1: Visual Content & Design -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Visual Design</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Canva</span>
-            </div>
-            <h3 class="mt-4 font-serif text-2xl font-normal text-ink">Canva</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Designing clean, on-brand visual assets that communicate key messages quickly across social feeds and event announcements.
-            </p>
-          </div>
-          <div class="mt-6 border-t border-ink/10 pt-4">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Branded social graphics and event content</p>
-          </div>
-        </article>
-
-        <!-- Capability 2: Short-Form Video -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Video Production</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">CapCut</span>
-            </div>
-            <h3 class="mt-4 font-serif text-2xl font-normal text-ink">CapCut Short-Form Video</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Structuring, pacing, captioning, and exporting vertical video edits suited for social channels and event highlights.
-            </p>
-          </div>
-          <div class="mt-6 border-t border-ink/10 pt-4">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Edited short-form social videos</p>
-          </div>
-        </article>
-
-        <!-- Capability 3: Campaign Review -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Campaign Analysis</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Meta Ads</span>
-            </div>
-            <h3 class="mt-4 font-serif text-2xl font-normal text-ink">Meta Ads Performance Review</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Checking live and completed campaign performance in Meta Ads to spot what resonates and summarise clear recommendations.
-            </p>
-          </div>
-          <div class="mt-6 border-t border-ink/10 pt-4">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Reviewing campaign performance to inform next steps</p>
-          </div>
-        </article>
-
-        <!-- Capability 4: Documentation & Workflows -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Marketing Operations</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Microsoft 365 / SharePoint</span>
-            </div>
-            <h3 class="mt-4 font-serif text-2xl font-normal text-ink">Microsoft 365 / SharePoint</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Keeping folders structured, naming files consistently, and maintaining shared documents so teams can find what they need without friction.
-            </p>
-          </div>
-          <div class="mt-6 border-t border-ink/10 pt-4">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Organised documents, shared files, and team workflows</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 04 CASE STUDY — EWA                                                   -->
-    <!-- ===================================================================== -->
-    <section id="board-04" aria-labelledby="heading-board-04" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">04</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Case Study</span>
-          </div>
-          <h2 id="heading-board-04" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            EWA &mdash; Hair Freedom EXPO
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Apr 2026–Present
-        </span>
-      </div>
-
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
-        <!-- Context -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Context</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            EWA needed clear, welcoming content to support Hair Freedom EXPO—an event bringing community members, participants, and supporters together around an inclusive public showcase.
-          </p>
-        </div>
-
-        <!-- What I did -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I did</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            I contributed to Hair Freedom EXPO content creation, preparing event visuals and short-form social pieces designed to share event details clearly and represent the occasion respectfully.
-          </p>
-        </div>
-
-        <!-- Output -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Output</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Completed event content assets for Hair Freedom EXPO, alongside a NSW Parliament Certificate of Appreciation from Hon. Mark Buttigieg MLC (11 Dec 2026) recognising my contribution.
-          </p>
-          <a href="#board-07" class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
-            <span>View visual proof in Section 07</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-
-        <!-- What I learned -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I learned</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Event marketing depends on alignment between creative output and real-world logistics. Clear briefs, timely drafts, and respectful tone matter just as much as visual polish.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 05 CASE STUDY — FLOWSGO                                               -->
-    <!-- ===================================================================== -->
-    <section id="board-05" aria-labelledby="heading-board-05" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">05</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Case Study</span>
-          </div>
-          <h2 id="heading-board-05" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            FlowsGo
+            Campaign &mdash; FlowsGo
           </h2>
         </div>
         <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
@@ -591,18 +354,18 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 06 CASE STUDY — GLOBAL PATHWAYS                                       -->
+    <!-- 03 WORK EXPERIENCE — GLOBAL PATHWAYS                                  -->
     <!-- ===================================================================== -->
-    <section id="board-06" aria-labelledby="heading-board-06" class="border-b border-ink/15 py-16 sm:py-24">
+    <section id="board-03" aria-labelledby="heading-board-03" class="border-b border-ink/15 py-16 sm:py-24">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">06</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">03</span>
             <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Case Study</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Work Experience</span>
           </div>
-          <h2 id="heading-board-06" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Global Pathways
+          <h2 id="heading-board-03" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Experience &mdash; Global Pathways
           </h2>
         </div>
         <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
@@ -611,27 +374,27 @@
       </div>
 
       <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
-        <!-- Context -->
+        <!-- Role -->
         <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Context</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Role</p>
           <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Global Pathways supports students and families navigating education pathways, where accurate information, clear follow-up, and well-ordered paperwork are essential to building trust.
+            Student and parent support role at Global Pathways, helping families navigate education pathways with accurate information, clear follow-up, and well-ordered documentation.
           </p>
         </div>
 
-        <!-- What I did -->
+        <!-- Responsibilities -->
         <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I did</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Responsibilities</p>
           <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            I responded to student and parent enquiries, prepared and organised documents carefully, and used bilingual communication to make sure important details were understood clearly.
+            Responding to student and parent enquiries, preparing and organising documents carefully, and communicating bilingually so important details were understood clearly.
           </p>
         </div>
 
-        <!-- Output -->
+        <!-- Skills in practice -->
         <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Output</p>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Skills in practice</p>
           <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Clear, timely enquiry responses across two languages and structured, ready-to-use document sets organised for smooth team handover.
+            Bilingual communication, clear written enquiry responses, and structured document preparation and organisation supporting smooth team handover.
           </p>
         </div>
 
@@ -646,17 +409,181 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 07 RECOGNISED — NSW PARLIAMENT                                        -->
+    <!-- 04 PROJECT / INTERNSHIP WORK — EWA (WORK ONLY — NO CERT OR PHOTOS)    -->
     <!-- ===================================================================== -->
-    <section id="board-07" aria-labelledby="heading-board-07" class="border-b border-ink/15 py-16 sm:py-24">
+    <section id="board-04" aria-labelledby="heading-board-04" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">04</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Project / Internship Work</span>
+          </div>
+          <h2 id="heading-board-04" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Project &mdash; Enable Women Africa (EWA)
+          </h2>
+        </div>
+        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
+          Apr 2026–Present
+        </span>
+      </div>
+
+      <!-- Strictly work-focused: recognition story, Certificate of Appreciation, and photos live ONLY in Boards 06–07 -->
+      <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
+        <!-- Context -->
+        <div class="bg-surface p-7 sm:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Context</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
+            EWA needed clear, welcoming content to support Hair Freedom EXPO—an event bringing community members, participants, and supporters together around an inclusive public showcase.
+          </p>
+        </div>
+
+        <!-- What I did -->
+        <div class="bg-surface p-7 sm:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I did</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
+            I contributed to Hair Freedom EXPO content creation, preparing event visuals and short-form social pieces designed to share event details clearly and represent the occasion respectfully.
+          </p>
+        </div>
+
+        <!-- Output -->
+        <div class="bg-surface p-7 sm:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Output</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
+            Completed event content assets&mdash;including branded visuals and short-form social pieces&mdash;created to communicate Hair Freedom EXPO details clearly across event communications.
+          </p>
+        </div>
+
+        <!-- What I learned -->
+        <div class="bg-surface p-7 sm:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I learned</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
+            Event marketing depends on alignment between creative output and real-world logistics. Clear briefs, timely drafts, and respectful tone matter just as much as visual polish.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 05 SKILLS & CORE TOOLKIT (COMPACT BRIDGE BETWEEN WORK AND CLIMAX)     -->
+    <!-- ===================================================================== -->
+    <section id="board-05" aria-labelledby="heading-board-05" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">05</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Skills &amp; Core Toolkit</span>
+          </div>
+          <h2 id="heading-board-05" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Capabilities paired with concrete outputs
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-muted">
+          The practical skills and everyday platforms behind the work above, each tied directly to a real deliverable.
+        </p>
+      </div>
+
+      <!-- Compact 2x2 capability grid -->
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- Capability 1 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Visual Design</span>
+              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Canva</span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Canva</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Designing clean, on-brand visual assets that communicate key messages quickly across social feeds and event announcements.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-ink/10 pt-3.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
+            <p class="mt-1 text-sm font-medium text-ink">Branded social graphics and event content</p>
+          </div>
+        </article>
+
+        <!-- Capability 2 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Video Production</span>
+              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">CapCut</span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-normal text-ink">CapCut Short-Form Video</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Structuring, pacing, captioning, and exporting vertical video edits suited for social channels and event highlights.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-ink/10 pt-3.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
+            <p class="mt-1 text-sm font-medium text-ink">Edited short-form social videos</p>
+          </div>
+        </article>
+
+        <!-- Capability 3 (verified Meta Ads capability definition — general ad performance review) -->
+        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Paid Social Review</span>
+              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Meta Ads</span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Meta Ads Performance Review</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Checking live and completed ad performance in Meta Ads to spot what resonates and summarise clear recommendations.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-ink/10 pt-3.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
+            <p class="mt-1 text-sm font-medium text-ink">Reviewing campaign performance to inform next steps</p>
+          </div>
+        </article>
+
+        <!-- Capability 4 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Marketing Operations</span>
+              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Microsoft 365 / SharePoint</span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Microsoft 365 / SharePoint</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Keeping folders structured, naming files consistently, and maintaining shared documents so teams can find what they need without friction.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-ink/10 pt-3.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
+            <p class="mt-1 text-sm font-medium text-ink">Organised documents, shared files, and team workflows</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Core Toolkit Summary Strip (only verified tools — no other platforms claimed) -->
+      <div class="mt-6 flex flex-col gap-3 rounded-2xl border border-ink/15 bg-surface px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Core Toolkit</p>
+        <ul class="flex flex-wrap gap-2">
+          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Canva</li>
+          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">CapCut</li>
+          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Meta Ads</li>
+          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Microsoft 365</li>
+          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">SharePoint</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 06 RECOGNISED — NSW PARLIAMENT (CLIMAX — 1 OF 4)                      -->
+    <!-- ===================================================================== -->
+    <section id="board-06" aria-labelledby="heading-board-06" class="border-b border-ink/15 py-16 sm:py-24">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">07</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">06</span>
             <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Recognised &middot; NSW Parliament</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Proof &amp; Recognition &middot; NSW Parliament</span>
           </div>
-          <h2 id="heading-board-07" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          <h2 id="heading-board-06" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Recognised &mdash; NSW Parliament
           </h2>
         </div>
@@ -679,7 +606,7 @@
         </p>
       </div>
 
-      <!-- Both real photographs live here ONCE only (never duplicated in Board 08). -->
+      <!-- Both real photographs live here ONCE only (never duplicated on the cover, Board 04, or Board 07). -->
       <!-- TODO (Gate 2): Update width/height attributes below to match the exact natural pixel dimensions of the downloaded originals. -->
       <div class="grid gap-8 lg:grid-cols-2">
         <!-- Photo 1: Certificate (local path; object-contain prevents cropping text) -->
@@ -761,25 +688,24 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 08 RECOGNISED — WSU BUSINESS SCHOOL                                   -->
+    <!-- 07 RECOGNISED — WSU BUSINESS SCHOOL (CLIMAX — 2 OF 4)                 -->
     <!-- ===================================================================== -->
-    <section id="board-08" aria-labelledby="heading-board-08" class="border-b border-ink/15 py-16 sm:py-24">
+    <section id="board-07" aria-labelledby="heading-board-07" class="border-b border-ink/15 py-16 sm:py-24">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">08</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">07</span>
             <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Recognised &middot; WSU Business School</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Proof &amp; Recognition &middot; WSU Business School</span>
           </div>
-          <h2 id="heading-board-08" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          <h2 id="heading-board-07" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Recognised &mdash; WSU Business School
           </h2>
         </div>
         <!-- TODO (Gate 2): Add exact verified post date pill here ONLY after confirming the timestamp directly on the live WSU LinkedIn post. -->
       </div>
 
-      <!-- Anti-duplication: Drive photos are NOT repeated here. Only verified links appear below. -->
-      <!-- TODO (Gate 1/2): Confirm courtesy check with Kavini Hansika and Samuel Agyemang before publishing their names, or swap to "the EWA internship project team". -->
+      <!-- Anti-duplication: Drive photos are NOT repeated here. Kavini Hansika and Samuel Agyemang stay named (Gate 1 approved 17 Dec 2026). -->
       <!-- TODO (Gate 2): Add @wsu.businessschool Instagram and Estee Ch'ng, PhD LinkedIn links and/or cropped real screenshots ONLY after exact URLs, dates, and files are verified. -->
       <div class="rounded-2xl border border-ink/15 bg-surface p-7 sm:p-10">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -810,17 +736,17 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 09 INVITED — WSU VIDEO CAMPAIGN                                       -->
+    <!-- 08 INVITED — WSU VIDEO CAMPAIGN (WSU'S CAMPAIGN, NOT JIN'S)           -->
     <!-- ===================================================================== -->
-    <section id="board-09" aria-labelledby="heading-board-09" class="border-b border-ink/15 py-16 sm:py-24">
+    <section id="board-08" aria-labelledby="heading-board-08" class="border-b border-ink/15 py-16 sm:py-24">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">09</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">08</span>
             <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
             <span class="font-mono text-xs uppercase tracking-widest text-muted">Invited &middot; WSU Video Campaign</span>
           </div>
-          <h2 id="heading-board-09" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          <h2 id="heading-board-08" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Invited &mdash; WSU video campaign
           </h2>
         </div>
@@ -831,7 +757,7 @@
       </div>
 
       <!-- No empty image frame or release link until a real cleared photo and/or official release exists. -->
-      <!-- TODO (Gate 2): Add campaign title, filming date, cleared behind-the-scenes image, or release link ONLY after verified. Keep wording "filming completed" until release is confirmed. -->
+      <!-- TODO (Gate 2): Add WSU campaign title, filming date, cleared behind-the-scenes image, or release link ONLY after verified. Keep wording "filming completed" until release is confirmed. -->
       <div class="rounded-2xl border border-ink/15 bg-surface p-7 sm:p-10">
         <div class="grid gap-6 md:grid-cols-12 md:items-center">
           <div class="md:col-span-9">
@@ -850,58 +776,38 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 10 TOOLS & EDUCATION                                                  -->
+    <!-- 09 EDUCATION & ACADEMIC RESULT (CLIMAX CAPSTONE — 4 OF 4)             -->
     <!-- ===================================================================== -->
-    <section id="board-10" aria-labelledby="heading-board-10" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-10">
-        <div class="mb-3 flex items-center gap-3">
-          <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">10</span>
-          <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">Tools &amp; Education</span>
+    <!-- BUSM3084 result 90 sits HERE ONLY — never duplicated elsewhere, no grade label or term/year until confirmed. -->
+    <!-- TODO (Gate 2): Optionally append confirmed term/year and official grade label once verified. -->
+    <section id="board-09" aria-labelledby="heading-board-09" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">09</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Education &amp; Academic Result</span>
+          </div>
+          <h2 id="heading-board-09" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            Western Sydney University
+          </h2>
         </div>
-        <h2 id="heading-board-10" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-          Core toolkit and academic background
-        </h2>
+        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
+          Final Year
+        </span>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-12">
-        <!-- Tools Card -->
-        <div class="rounded-2xl border border-ink/15 bg-surface p-7 sm:p-8 lg:col-span-6">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Tools</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted">
-            The everyday platforms I use for visual content, short-form video, campaign review, and shared team workflows:
-          </p>
-          <ul class="mt-6 flex flex-wrap gap-2.5">
-            <li class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm font-medium text-ink">Canva</li>
-            <li class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm font-medium text-ink">CapCut</li>
-            <li class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm font-medium text-ink">Meta Ads</li>
-            <li class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm font-medium text-ink">Microsoft 365</li>
-            <li class="rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm font-medium text-ink">SharePoint</li>
-          </ul>
-        </div>
-
-        <!-- Education & LinkedIn Card (BUSM3084 result 90 sits HERE ONLY — never duplicated elsewhere) -->
+        <!-- Degree Details & Profile Link -->
         <div class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7 sm:p-8 lg:col-span-6">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Education</p>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Degree</p>
             <h3 class="mt-3 font-serif text-2xl font-normal text-ink">
-              Western Sydney University (WSU)
-            </h3>
-            <p class="mt-1.5 text-base text-ink/90">
               Bachelor of Business &mdash; Marketing &amp; MarTech
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Western Sydney University (WSU) &middot; Final Year
             </p>
-            <p class="mt-1 font-mono text-xs text-muted">
-              Final Year
-            </p>
-
-            <!-- BUSM3084: do NOT convert 90 into a grade label or add term/year until confirmed -->
-            <!-- TODO (Gate 2): Optionally append confirmed term/year and official grade label once verified. -->
-            <div class="mt-5 rounded-xl border border-ink/10 bg-paper px-4 py-3">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Highlighted Unit Result</p>
-              <p class="mt-1 text-sm font-medium text-ink">
-                BUSM3084 Professional Business Experience &mdash; Result: 90
-              </p>
-            </div>
           </div>
 
           <div class="mt-7 border-t border-ink/10 pt-5">
@@ -919,6 +825,120 @@
             </a>
           </div>
         </div>
+
+        <!-- Highlighted Unit Result (exact wording: Result: 90; NO grade label or term/year) -->
+        <div class="flex flex-col justify-between rounded-2xl border border-accent/35 bg-surface p-7 sm:p-8 lg:col-span-6">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Highlighted Unit Result</p>
+            <p class="mt-4 font-serif text-5xl font-normal tracking-tight text-ink sm:text-6xl">
+              90
+            </p>
+            <p class="mt-3 text-base font-medium text-ink">
+              BUSM3084 Professional Business Experience &mdash; Result: 90
+            </p>
+          </div>
+          <p class="mt-6 border-t border-ink/10 pt-4 font-mono text-[11px] leading-relaxed text-muted">
+            User-supplied numerical result; displayed without a grade label or term/year until officially confirmed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 10 JOURNEY MAP 2023–2026 (MOVED NEAR END, AFTER CLIMAX)               -->
+    <!-- ===================================================================== -->
+    <section id="board-10" aria-labelledby="heading-board-10" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="mb-3 flex items-center gap-3">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">10</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Journey Map 2023–2026</span>
+          </div>
+          <h2 id="heading-board-10" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            How my foundation has been built
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-muted">
+          A factual timeline of the workplaces and community roles that shaped my communication, content creation, and operational habits.
+        </p>
+      </div>
+
+      <!-- Visual Timeline Map -->
+      <div class="relative mt-10">
+        <!-- Vertical guide line on mobile/tablet, horizontal line on large screens -->
+        <div class="absolute bottom-6 left-4 top-6 w-px bg-ink/15 lg:hidden" aria-hidden="true"></div>
+        <div class="hidden lg:block lg:absolute lg:left-0 lg:right-0 lg:top-5 lg:h-px lg:bg-ink/15" aria-hidden="true"></div>
+
+        <ol class="grid gap-6 lg:grid-cols-5 lg:gap-5">
+          <!-- Stop 1 -->
+          <li class="relative pl-12 lg:pl-0 lg:pt-12">
+            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            </span>
+            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">2023 Onwards</span>
+              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Lingo / Alphabet</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Early foundation building workplace reliability, clear communication, and everyday customer-facing habits.
+              </p>
+            </div>
+          </li>
+
+          <!-- Stop 2 -->
+          <li class="relative pl-12 lg:pl-0 lg:pt-12">
+            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            </span>
+            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Sep–Dec 2024</span>
+              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Global Pathways</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Handled student and parent enquiries, prepared and organised documents, and communicated bilingually.
+              </p>
+            </div>
+          </li>
+
+          <!-- Stop 3 -->
+          <li class="relative pl-12 lg:pl-0 lg:pt-12">
+            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            </span>
+            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Dec 2025–Feb 2026</span>
+              <h3 class="mt-2 font-serif text-xl font-medium text-ink">FlowsGo</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Created branded social content, reviewed Meta Ads performance, and supported customer consultation.
+              </p>
+            </div>
+          </li>
+
+          <!-- Stop 4 (brief factual role line — no duplicated recognition paragraph) -->
+          <li class="relative pl-12 lg:pl-0 lg:pt-12">
+            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            </span>
+            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Apr 2026–Present</span>
+              <h3 class="mt-2 font-serif text-xl font-medium text-ink">EWA</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Contributed event content creation for Hair Freedom EXPO as part of the Enable Women Africa (EWA) internship project.
+              </p>
+            </div>
+          </li>
+
+          <!-- Stop 5 -->
+          <li class="relative pl-12 lg:pl-0 lg:pt-12">
+            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ink bg-accent lg:left-0 lg:top-3" aria-hidden="true"></span>
+            <div class="flex h-full flex-col rounded-2xl border border-accent/35 bg-surface p-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Aug 2026–Present</span>
+              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Montefiore</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Current role alongside final-year university study, maintaining dependable service, organisation, and teamwork.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -999,7 +1019,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox Overlay for Section 07 Visual Proof -->
+  <!-- Lightbox Overlay for Board 06 Visual Proof -->
   <div
     id="lightbox"
     role="dialog"
