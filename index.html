@@ -3,39 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jin Hong Eyu — Marketing &amp; MarTech</title>
+  <title>Jin Hong Eyu — Marketing &amp; Social Media Designer</title>
   <meta
     name="description"
-    content="Portfolio of Jin Hong Eyu, a Sydney-based junior Marketing &amp; MarTech creative turning ideas into clear, useful marketing content and systems."
+    content="Visual marketing and social media design portfolio of Jin Hong Eyu, based in Sydney. Campaign visuals, event content, social outputs, and public recognition."
   />
 
-  <!-- Reuse starter SVG favicon from v2 package (assets/images/favicon.svg) -->
+  <!-- Reuse minimal SVG favicon from earlier export (assets/images/favicon.svg) -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-  <!-- Open Graph & Twitter Metadata (local og-image path until live URL is approved at Gate 4) -->
-  <!-- TODO (Gate 4 — after GitHub Pages URL is confirmed): update og:url, og:image, and twitter:image to full https:// URLs. -->
+  <!-- Open Graph & Twitter Metadata (local relative path until live URL is approved) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_AU" />
-  <meta property="og:title" content="Jin Hong Eyu — Marketing &amp; MarTech" />
+  <meta property="og:title" content="Jin Hong Eyu — Marketing &amp; Social Media Designer" />
   <meta
     property="og:description"
-    content="Sydney-based junior Marketing &amp; MarTech creative turning ideas into clear, useful marketing content and systems."
+    content="Sydney-based marketing and social media designer sharing campaign visuals, event content, short-form video covers, and public recognition."
   />
   <meta property="og:image" content="assets/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Jin Hong Eyu — Marketing &amp; MarTech portfolio preview card" />
+  <meta property="og:image:alt" content="Jin Hong Eyu — Marketing and Social Media Designer portfolio preview" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Jin Hong Eyu — Marketing &amp; MarTech" />
+  <meta name="twitter:title" content="Jin Hong Eyu — Marketing &amp; Social Media Designer" />
   <meta
     name="twitter:description"
-    content="Sydney-based junior Marketing &amp; MarTech creative turning ideas into clear, useful marketing content and systems."
+    content="Sydney-based marketing and social media designer sharing campaign visuals, event content, short-form video covers, and public recognition."
   />
   <meta name="twitter:image" content="assets/images/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Jin Hong Eyu — Marketing &amp; MarTech portfolio preview card" />
+  <meta name="twitter:image:alt" content="Jin Hong Eyu — Marketing and Social Media Designer portfolio preview" />
 
-  <!-- Editorial Typography: Newsreader (Display Serif), Inter (Body Sans), IBM Plex Mono (Board Numbers & Metadata) -->
+  <!-- Technical Font Dependencies: Newsreader (Display Serif), Inter (Body Sans), IBM Plex Mono (Micro Labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -43,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS via CDN (zero-build setup matching single-file architecture) -->
+  <!-- Technical Dependency: Tailwind CSS CDN (zero-build single-file architecture) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -69,7 +68,7 @@
   </script>
 
   <style>
-    /* Editorial base styling and subtle tactile paper grain */
+    /* Editorial paper ground & deep ink contrast */
     body {
       background-color: #F6F2EA;
       color: #181614;
@@ -78,7 +77,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Subtle paper grain overlay that never blocks pointer interactions */
+    /* Subtle tactile paper grain overlay (never intercepts pointer events) */
     .paper-grain {
       position: fixed;
       inset: 0;
@@ -88,9 +87,9 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Offset anchor targets cleanly below the sticky top navigation */
+    /* Sticky header clearance for smooth anchor jumps */
     section[id] {
-      scroll-margin-top: 5.5rem;
+      scroll-margin-top: 5rem;
     }
 
     /* Accessible keyboard focus outlines */
@@ -99,7 +98,114 @@
       outline-offset: 3px;
     }
 
-    /* Lightbox visibility states and smooth transition */
+    /* -------------------------------------------------------------------
+     * Solo Cover Split Layout + Graceful Portrait Fallback
+     * - Default (no portrait file or loading): crisp typographic solo cover;
+     *   figure stays visually clipped so no broken icon or empty frame shows.
+     * - Active (.has-portrait): text left, 4:5 portrait right on desktop;
+     *   headline -> portrait -> intro & actions on mobile.
+     * ------------------------------------------------------------------- */
+    #coverLayout {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    #coverPortraitFigure {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #coverLayout.has-portrait {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    #coverLayout.has-portrait .cover-text-col {
+      display: contents;
+    }
+    #coverLayout.has-portrait .cover-headline {
+      order: 1;
+    }
+    #coverLayout.has-portrait #coverPortraitFigure {
+      order: 2;
+      position: relative;
+      width: 100%;
+      max-width: 24rem;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #coverLayout.has-portrait .cover-details {
+      order: 3;
+      margin-top: 0;
+    }
+
+    @media (min-width: 1024px) {
+      #coverLayout.has-portrait {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: 3.5rem;
+        align-items: center;
+      }
+      #coverLayout.has-portrait .cover-text-col {
+        display: block;
+        grid-column: 1 / span 7;
+      }
+      #coverLayout.has-portrait .cover-details {
+        margin-top: 1.75rem;
+      }
+      #coverLayout.has-portrait #coverPortraitFigure {
+        grid-column: 8 / span 5;
+        max-width: 27rem;
+        justify-self: end;
+      }
+    }
+
+    /* CSS multi-column masonry wall for varied social / poster / video-cover ratios */
+    .masonry-wall {
+      column-count: 1;
+      column-gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-wall {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-wall {
+        column-count: 3;
+        column-gap: 1.5rem;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .masonry-item {
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    /* Active filter chip styling */
+    .filter-chip[aria-pressed="true"] {
+      background-color: #181614;
+      border-color: #181614;
+      color: #FCF9F4;
+    }
+
+    /* Lightbox transitions */
     #lightbox {
       transition: opacity 200ms ease, visibility 200ms ease;
     }
@@ -114,7 +220,7 @@
       pointer-events: auto;
     }
 
-    /* Respect user reduced-motion preferences */
+    /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto !important;
@@ -129,11 +235,11 @@
     }
   </style>
 </head>
-<body class="bg-paper text-ink selection:bg-accent selection:text-surface overflow-x-hidden">
+<body id="top" class="bg-paper text-ink selection:bg-accent selection:text-surface overflow-x-hidden">
   <!-- Subtle editorial grain texture -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Skip link for keyboard navigation accessibility -->
+  <!-- Skip link for keyboard accessibility -->
   <a
     href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-surface"
@@ -141,870 +247,1137 @@
     Skip to main content
   </a>
 
-  <!-- Sticky Top Navigation (v3.1 order: Solo Cover -> Work -> Skills -> Climax -> Timeline -> Contact) -->
+  <!-- Sticky Top Navigation: Campaigns / Outputs / Recognition / Timeline / Contact -->
   <header class="sticky top-0 z-30 border-b border-ink/15 bg-paper/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-      <!-- Brand / Name -->
-      <a href="#board-01" class="group flex items-baseline gap-2.5 rounded-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+      <!-- Designer Name -->
+      <a href="#top" class="group flex items-baseline gap-3 rounded-md">
         <span class="font-serif text-xl font-medium tracking-tight text-ink transition-colors group-hover:text-accent">
           Jin Hong Eyu
         </span>
         <span class="hidden font-mono text-[11px] uppercase tracking-wider text-muted sm:inline">
-          Marketing &amp; MarTech
+          Marketing &amp; Social
         </span>
       </a>
 
-      <!-- Desktop Navigation Links (locked v3.1 01–11 map) -->
-      <nav aria-label="Primary navigation" class="hidden items-center gap-5 lg:flex">
-        <a href="#board-02" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">02–04 Work</a>
-        <a href="#board-05" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">05 Skills</a>
-        <a href="#board-06" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">06–09 Recognition</a>
-        <a href="#board-10" class="nav-link font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent">10 Journey</a>
-        <a href="#board-11" class="rounded-full bg-accent px-4 py-2 font-sans text-xs font-medium text-surface transition-colors hover:bg-accentDark">
-          11 Contact
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden items-center gap-7 md:flex">
+        <a href="#flowsgo" class="font-sans text-xs font-medium tracking-wide text-muted transition-colors hover:text-accent">Campaigns</a>
+        <a href="#outputs" class="font-sans text-xs font-medium tracking-wide text-muted transition-colors hover:text-accent">Outputs</a>
+        <a href="#recognition" class="font-sans text-xs font-medium tracking-wide text-muted transition-colors hover:text-accent">Recognition</a>
+        <a href="#timeline" class="font-sans text-xs font-medium tracking-wide text-muted transition-colors hover:text-accent">Timeline</a>
+        <a href="#contact" class="rounded-full bg-accent px-5 py-2.5 font-sans text-xs font-medium text-surface transition-colors hover:bg-accentDark">
+          Contact
         </a>
       </nav>
 
-      <!-- Mobile Menu Button -->
+      <!-- Mobile Menu Toggle -->
       <button
         id="mobileMenuBtn"
         type="button"
         aria-expanded="false"
         aria-controls="mobileMenu"
         aria-label="Toggle navigation menu"
-        class="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-ink/15 bg-surface px-3.5 py-2 font-mono text-xs text-ink transition-colors hover:border-accent hover:text-accent lg:hidden"
+        class="inline-flex min-h-[42px] items-center justify-center rounded-full border border-ink/15 bg-surface px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
       >
         <span id="mobileMenuLabel">Menu</span>
       </button>
     </div>
 
-    <!-- Mobile Navigation Drawer (locked v3.1 01–11 map) -->
-    <nav id="mobileMenu" aria-label="Mobile navigation" class="hidden border-t border-ink/15 bg-surface px-5 py-4 lg:hidden">
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <a href="#board-01" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">01 Cover</a>
-        <a href="#board-02" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">02 FlowsGo</a>
-        <a href="#board-03" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">03 Global Pathways</a>
-        <a href="#board-04" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">04 EWA</a>
-        <a href="#board-05" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">05 Skills &amp; Tools</a>
-        <a href="#board-06" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">06 Parliament</a>
-        <a href="#board-07" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">07 WSU Proof</a>
-        <a href="#board-08" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">08 WSU Video</a>
-        <a href="#board-09" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">09 Education</a>
-        <a href="#board-10" class="mobile-nav-link rounded-lg px-3 py-2.5 font-mono text-xs text-ink hover:bg-paper hover:text-accent">10 Journey</a>
-        <a href="#board-11" class="mobile-nav-link rounded-lg bg-accent px-3 py-2.5 font-mono text-xs font-medium text-surface hover:bg-accentDark">11 Contact</a>
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileMenu" aria-label="Mobile navigation" class="hidden border-t border-ink/15 bg-surface px-5 py-5 md:hidden">
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="#top" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">Home</a>
+        <a href="#flowsgo" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">FlowsGo</a>
+        <a href="#ewa" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">EWA</a>
+        <a href="#outputs" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">Outputs</a>
+        <a href="#recognition" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">Recognition</a>
+        <a href="#timeline" class="mobile-nav-link rounded-xl px-3.5 py-3 text-sm font-medium text-ink hover:bg-paper hover:text-accent">Timeline</a>
+        <a href="#contact" class="mobile-nav-link col-span-2 rounded-full bg-accent px-4 py-3 text-center text-sm font-medium text-surface hover:bg-accentDark">Contact</a>
       </div>
     </nav>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="main-content" class="mx-auto max-w-6xl px-5 sm:px-8">
+  <main id="main-content">
 
     <!-- ===================================================================== -->
-    <!-- 01 COVER PROMISE (SOLO — TYPOGRAPHIC, NO GROUP/CERTIFICATE/CLAIMS)    -->
+    <!-- 01 SOLO COVER — FULL-BLEED EDITORIAL HERO                             -->
     <!-- ===================================================================== -->
-    <!-- TODO (Optional, Gate 2): If Hong supplies a real solo portrait (e.g., assets/images/jin-hong-eyu-portrait-YYYY-MM-DD.jpg, 4:5 portrait, 1000x1250 px, <= 250 KB), add it beside the headline. NEVER crop from the group photo, redraw, or use stock/AI imagery. -->
-    <section id="board-01" aria-labelledby="heading-board-01" class="border-b border-ink/15 py-16 sm:py-24 lg:py-28">
-      <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-4">
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">01</span>
-          <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">Cover Promise</span>
-        </div>
-        <div class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-[11px] text-muted">
-          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-          Sydney, Australia
-        </div>
-      </div>
-
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
-          <p class="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-            Jin Hong Eyu &mdash; Junior Marketing &amp; MarTech Creative
+    <section aria-labelledby="heading-cover" class="border-b border-ink/15 bg-paper">
+      <div class="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:px-12 lg:pb-28 lg:pt-20">
+        <!-- Minimal Editorial Top Hairline -->
+        <div class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-4 sm:mb-14">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-medium text-accent">01</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Selected Portfolio</span>
+          </div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-[11px] text-muted">
+            <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+            Sydney, Australia
           </p>
-          <h1 id="heading-board-01" class="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Turning ideas into <span class="italic text-accent">clear, useful</span> marketing content and systems.
-          </h1>
-          <p class="mt-7 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Final-year Bachelor of Business student in Marketing &amp; MarTech at Western Sydney University, focused on practical brand content, short-form video, ad performance review, and structured team workflows.
-          </p>
+        </div>
 
-          <!-- Primary CTA & Profile Actions (solo cover — no certificate or recognition claims) -->
-          <div class="mt-9 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#board-02"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-accentDark"
-            >
-              <span>View Work</span>
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+        <!-- Solo Cover Layout (switches to split portrait layout only when real portrait loads) -->
+        <div id="coverLayout">
+          <div class="cover-text-col">
+            <div class="cover-headline">
+              <p class="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+                Jin Hong Eyu
+              </p>
+              <h1 id="heading-cover" class="font-serif text-5xl font-normal leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+                Marketing &amp; <span class="italic text-accent">Social Media</span> Designer
+              </h1>
+            </div>
+
+            <div class="cover-details mt-7 sm:mt-8">
+              <p class="max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+                Turning ideas into clear campaign visuals, short-form social content, and practical marketing systems.
+              </p>
+
+              <!-- Primary Actions (strictly solo — no certificate, group photo, or recognition text here) -->
+              <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#flowsgo"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-accentDark"
+                >
+                  <span>View Campaigns</span>
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a
+                  href="#contact"
+                  class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-ink/20 bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Contact
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-paper px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Solo Portrait (hidden until file loads cleanly; NEVER stock, AI, redrawn, or cropped from group photo) -->
+          <!-- Local file path: assets/images/jin-hong-eyu-solo-portrait.jpg (4:5, 1200x1500 px JPEG <= 400 KB, EXIF GPS stripped) -->
+          <figure id="coverPortraitFigure" aria-hidden="true">
+            <div class="rounded-3xl border border-ink/15 bg-surface p-2.5 shadow-sm">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-sand/40">
+                <img
+                  id="coverPortraitImg"
+                  src="assets/images/jin-hong-eyu-solo-portrait.jpg"
+                  alt="Solo portrait of Jin Hong Eyu, Marketing and Social Media Designer based in Sydney"
+                  width="1200"
+                  height="1500"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                  class="h-full w-full object-cover object-[50%_20%]"
+                />
+              </div>
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-muted">
+              <span>Jin Hong Eyu</span>
+              <span>Sydney, NSW</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Optional Campaign Thumbnail Strip (uncomment once flowsgo-hero.jpg / ewa-hero.jpg are saved locally) -->
+        <div id="coverThumbStrip" class="mt-14 hidden border-t border-ink/15 pt-7" aria-hidden="true">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="mr-2 font-mono text-[11px] uppercase tracking-widest text-muted">Jump to</span>
+            <!--
+              Uncomment once assets/images/flowsgo-hero.jpg and/or assets/images/ewa-hero.jpg exist:
+
+            <a href="#flowsgo" class="cover-thumb group inline-flex items-center gap-3 rounded-full border border-ink/15 bg-surface py-1.5 pl-1.5 pr-4 transition-colors hover:border-accent">
+              <img src="assets/images/flowsgo-hero.jpg" alt="FlowsGo campaign thumbnail" width="160" height="100" loading="eager" decoding="async" class="h-9 w-14 rounded-full object-cover" />
+              <span class="font-mono text-xs text-ink group-hover:text-accent">FlowsGo</span>
             </a>
-            <a
-              href="#board-11"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-surface px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              <span>Contact Me</span>
+
+            <a href="#ewa" class="cover-thumb group inline-flex items-center gap-3 rounded-full border border-ink/15 bg-surface py-1.5 pl-1.5 pr-4 transition-colors hover:border-accent">
+              <img src="assets/images/ewa-hero.jpg" alt="Enable Women Africa campaign thumbnail" width="160" height="100" loading="eager" decoding="async" class="h-9 w-14 rounded-full object-cover" />
+              <span class="font-mono text-xs text-ink group-hover:text-accent">EWA</span>
             </a>
-            <a
-              href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 02 FLOWSGO CAMPAIGN — VISUAL CASE STUDY (CAMPAIGN 1 OF 2)             -->
+    <!-- ===================================================================== -->
+    <section id="flowsgo" data-gallery-section="flowsgo" aria-labelledby="heading-flowsgo" class="border-b border-ink/15 bg-surface/60">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <!-- Campaign Header -->
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="font-mono text-xs font-medium text-accent">02</span>
+              <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">Campaign</span>
+            </div>
+            <h2 id="heading-flowsgo" class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              FlowsGo
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5">
+            <p class="text-base leading-relaxed text-muted sm:text-lg">
+              Branded social content, Meta Ads performance review, and direct customer consultation—turning everyday audience questions into clearer visuals and smarter next steps.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="rounded-full border border-ink/15 bg-paper px-3.5 py-1 font-mono text-[11px] text-ink">Dec 2025–Feb 2026</span>
+              <span class="rounded-full border border-accent/30 bg-paper px-3.5 py-1 font-mono text-[11px] text-accent">Canva</span>
+              <span class="rounded-full border border-accent/30 bg-paper px-3.5 py-1 font-mono text-[11px] text-accent">CapCut</span>
+              <span class="rounded-full border border-accent/30 bg-paper px-3.5 py-1 font-mono text-[11px] text-accent">Meta Ads</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Typographic Strip (visible while 0 FlowsGo images are uncommented/loaded) -->
+        <div class="gallery-empty-strip mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink/15 pt-6 font-mono text-xs text-muted">
+          <span>Branded Social Graphics</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Short-Form Video</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Meta Ads Review</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Customer Consultation</span>
+        </div>
+
+        <!-- Hero Campaign Visual (uncomment when real assets/images/flowsgo-hero.jpg lands) -->
+        <div class="gallery-hero-wrap mt-12 hidden">
+          <!--
+            Save real hero visual to assets/images/flowsgo-hero.jpg (16:10, 1600x1000 px JPEG <= 450 KB), then uncomment:
+
+          <figure class="media-card group overflow-hidden rounded-3xl border border-ink/15 bg-surface shadow-sm">
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none"
+              data-full-src="assets/images/flowsgo-hero.jpg"
+              data-caption="FlowsGo — Campaign hero visual"
+              aria-label="Enlarge FlowsGo campaign hero visual"
             >
-              <span>LinkedIn</span>
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
+              <div class="aspect-[16/10] w-full overflow-hidden bg-sand/40">
+                <img
+                  src="assets/images/flowsgo-hero.jpg"
+                  alt="FlowsGo campaign hero visual showcasing branded social creative"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+              </div>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/85 px-3.5 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                View full
+              </span>
+            </button>
+          </figure>
+          -->
         </div>
 
-        <!-- Editorial Index of What's Ahead (labels distinguish FlowsGo Campaign, GP Experience, EWA Project) -->
-        <aside class="lg:col-span-4" aria-label="Portfolio index">
-          <div class="rounded-2xl border border-ink/15 bg-surface p-6">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">What&rsquo;s Ahead</p>
-            <ol class="mt-4 space-y-2.5 border-t border-ink/10 pt-4 text-sm">
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-02" class="text-ink transition-colors hover:text-accent">Campaign &mdash; FlowsGo</a>
-                <span class="font-mono text-xs text-muted">02</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-03" class="text-ink transition-colors hover:text-accent">Experience &mdash; Global Pathways</a>
-                <span class="font-mono text-xs text-muted">03</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-04" class="text-ink transition-colors hover:text-accent">Project &mdash; EWA</a>
-                <span class="font-mono text-xs text-muted">04</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-05" class="text-ink transition-colors hover:text-accent">Skills &amp; Core Toolkit</a>
-                <span class="font-mono text-xs text-muted">05</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-06" class="text-ink transition-colors hover:text-accent">Recognition &amp; Academic Proof</a>
-                <span class="font-mono text-xs text-muted">06–09</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-10" class="text-ink transition-colors hover:text-accent">Journey Map (2023–2026)</a>
-                <span class="font-mono text-xs text-muted">10</span>
-              </li>
-              <li class="flex items-center justify-between gap-3">
-                <a href="#board-11" class="text-ink transition-colors hover:text-accent">Contact</a>
-                <span class="font-mono text-xs text-muted">11</span>
-              </li>
-            </ol>
-          </div>
-        </aside>
-      </div>
-    </section>
+        <!-- Campaign Creatives Grid (6–9 real creatives: uncomment each <figure> as real files land; zero invented metrics) -->
+        <div class="gallery-grid mt-6 hidden grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!--
+            Export real FlowsGo creatives to assets/images/flowsgo-01.jpg ... flowsgo-09.jpg (4:5 portrait, 960x1200 px JPEG <= 350 KB each), then uncomment:
 
-    <!-- ===================================================================== -->
-    <!-- 02 CAMPAIGN — FLOWSGO (SOLE CAMPAIGN BOARD IN PORTFOLIO)              -->
-    <!-- ===================================================================== -->
-    <section id="board-02" aria-labelledby="heading-board-02" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">02</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Campaign</span>
-          </div>
-          <h2 id="heading-board-02" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Campaign &mdash; FlowsGo
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Dec 2025–Feb 2026
-        </span>
-      </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-01.jpg" data-caption="FlowsGo — Social creative 01" aria-label="Enlarge FlowsGo social creative 01">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-01.jpg" alt="FlowsGo branded social creative 01" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
 
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
-        <!-- Context -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Context</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            FlowsGo required consistent social presence, structured review of its paid social activity, and responsive communication with prospective customers asking about services.
-          </p>
-        </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-02.jpg" data-caption="FlowsGo — Social creative 02" aria-label="Enlarge FlowsGo social creative 02">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-02.jpg" alt="FlowsGo branded social creative 02" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
 
-        <!-- What I did -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I did</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            I produced branded social content, reviewed Meta Ads performance to help guide upcoming campaign decisions, and took part in customer consultation to understand questions and needs directly.
-          </p>
-        </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-03.jpg" data-caption="FlowsGo — Reels cover 03" aria-label="Enlarge FlowsGo reels cover 03">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-03.jpg" alt="FlowsGo short-form video cover 03" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
 
-        <!-- Output -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Output</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            A suite of branded social graphics and short-form content, written Meta Ads performance review notes to inform next steps, and direct customer consultation support.
-          </p>
-        </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-04.jpg" data-caption="FlowsGo — Ad creative 04" aria-label="Enlarge FlowsGo ad creative 04">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-04.jpg" alt="FlowsGo ad creative 04" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Ad creative</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Meta Ads</span>
+            </figcaption>
+          </figure>
 
-        <!-- What I learned -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I learned</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Speaking directly with customers sharpens marketing work. Hearing the exact questions people ask makes it much easier to write clearer social content and evaluate ad messaging honestly.
-          </p>
-        </div>
-      </div>
-    </section>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-05.jpg" data-caption="FlowsGo — Social graphic 05" aria-label="Enlarge FlowsGo social graphic 05">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-05.jpg" alt="FlowsGo branded social graphic 05" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
 
-    <!-- ===================================================================== -->
-    <!-- 03 WORK EXPERIENCE — GLOBAL PATHWAYS                                  -->
-    <!-- ===================================================================== -->
-    <section id="board-03" aria-labelledby="heading-board-03" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">03</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Work Experience</span>
-          </div>
-          <h2 id="heading-board-03" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Experience &mdash; Global Pathways
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Sep–Dec 2024
-        </span>
-      </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-06.jpg" data-caption="FlowsGo — Short-form cover 06" aria-label="Enlarge FlowsGo short-form cover 06">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-06.jpg" alt="FlowsGo short-form video cover 06" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
 
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
-        <!-- Role -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Role</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Student and parent support role at Global Pathways, helping families navigate education pathways with accurate information, clear follow-up, and well-ordered documentation.
-          </p>
-        </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-07.jpg" data-caption="FlowsGo — Social creative 07" aria-label="Enlarge FlowsGo social creative 07">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-07.jpg" alt="FlowsGo branded social creative 07" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
 
-        <!-- Responsibilities -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Responsibilities</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Responding to student and parent enquiries, preparing and organising documents carefully, and communicating bilingually so important details were understood clearly.
-          </p>
-        </div>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-08.jpg" data-caption="FlowsGo — Ad creative 08" aria-label="Enlarge FlowsGo ad creative 08">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-08.jpg" alt="FlowsGo ad creative 08" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Ad creative</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Meta Ads</span>
+            </figcaption>
+          </figure>
 
-        <!-- Skills in practice -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Skills in practice</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Bilingual communication, clear written enquiry responses, and structured document preparation and organisation supporting smooth team handover.
-          </p>
-        </div>
-
-        <!-- What I learned -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I learned</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Good systems behind the scenes make communication feel effortless on the surface. Careful documentation and clear, empathetic language remove confusion for both families and colleagues.
-          </p>
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/flowsgo-09.jpg" data-caption="FlowsGo — Reels cover 09" aria-label="Enlarge FlowsGo reels cover 09">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/flowsgo-09.jpg" alt="FlowsGo short-form video cover 09" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
+          -->
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 04 PROJECT / INTERNSHIP WORK — EWA (WORK ONLY — NO CERT OR PHOTOS)    -->
+    <!-- 03 EWA CAMPAIGN — VISUAL CASE STUDY (CAMPAIGN 2 OF 2; NO CERT/PHOTOS) -->
     <!-- ===================================================================== -->
-    <section id="board-04" aria-labelledby="heading-board-04" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">04</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Project / Internship Work</span>
+    <section id="ewa" data-gallery-section="ewa" aria-labelledby="heading-ewa" class="border-b border-ink/15 bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <!-- Campaign Header (certificate, Mark Buttigieg, and Parliament photos live ONLY in #recognition) -->
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="font-mono text-xs font-medium text-accent">03</span>
+              <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">Campaign</span>
+            </div>
+            <h2 id="heading-ewa" class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              Enable Women Africa
+            </h2>
+            <p class="mt-2 font-serif text-xl italic text-muted sm:text-2xl">
+              Hair Freedom EXPO
+            </p>
           </div>
-          <h2 id="heading-board-04" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Project &mdash; Enable Women Africa (EWA)
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Apr 2026–Present
-        </span>
-      </div>
 
-      <!-- Strictly work-focused: recognition story, Certificate of Appreciation, and photos live ONLY in Boards 06–07 -->
-      <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/15 bg-ink/15 md:grid-cols-2">
-        <!-- Context -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Context</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            EWA needed clear, welcoming content to support Hair Freedom EXPO—an event bringing community members, participants, and supporters together around an inclusive public showcase.
-          </p>
+          <div class="lg:col-span-5">
+            <p class="text-base leading-relaxed text-muted sm:text-lg">
+              Event visuals, social posts, and short-form video created for Hair Freedom EXPO—sharing event details clearly and capturing an inclusive community showcase.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="rounded-full border border-ink/15 bg-surface px-3.5 py-1 font-mono text-[11px] text-ink">Apr 2026–Present</span>
+              <span class="rounded-full border border-accent/30 bg-surface px-3.5 py-1 font-mono text-[11px] text-accent">Canva</span>
+              <span class="rounded-full border border-accent/30 bg-surface px-3.5 py-1 font-mono text-[11px] text-accent">CapCut</span>
+            </div>
+          </div>
         </div>
 
-        <!-- What I did -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I did</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            I contributed to Hair Freedom EXPO content creation, preparing event visuals and short-form social pieces designed to share event details clearly and represent the occasion respectfully.
-          </p>
+        <!-- Clean Typographic Strip (visible while 0 EWA campaign images are uncommented/loaded) -->
+        <div class="gallery-empty-strip mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink/15 pt-6 font-mono text-xs text-muted">
+          <span>Event Visuals</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Social Posts</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Short-Form Video</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Community Showcase Photography</span>
         </div>
 
-        <!-- Output -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Output</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Completed event content assets&mdash;including branded visuals and short-form social pieces&mdash;created to communicate Hair Freedom EXPO details clearly across event communications.
-          </p>
+        <!-- Hero Campaign Visual (uncomment when real assets/images/ewa-hero.jpg lands) -->
+        <div class="gallery-hero-wrap mt-12 hidden">
+          <!--
+            Save real hero visual to assets/images/ewa-hero.jpg (16:10, 1600x1000 px JPEG <= 450 KB), then uncomment:
+
+          <figure class="media-card group overflow-hidden rounded-3xl border border-ink/15 bg-surface shadow-sm">
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none"
+              data-full-src="assets/images/ewa-hero.jpg"
+              data-caption="Enable Women Africa — Hair Freedom EXPO campaign visual"
+              aria-label="Enlarge Enable Women Africa Hair Freedom EXPO hero visual"
+            >
+              <div class="aspect-[16/10] w-full overflow-hidden bg-sand/40">
+                <img
+                  src="assets/images/ewa-hero.jpg"
+                  alt="Enable Women Africa Hair Freedom EXPO campaign hero visual"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+              </div>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/85 px-3.5 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                View full
+              </span>
+            </button>
+          </figure>
+          -->
         </div>
 
-        <!-- What I learned -->
-        <div class="bg-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">What I learned</p>
-          <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-            Event marketing depends on alignment between creative output and real-world logistics. Clear briefs, timely drafts, and respectful tone matter just as much as visual polish.
-          </p>
+        <!-- EWA Creatives & Event Activity Gallery (6–9 real images; do NOT add Parliament photos here) -->
+        <div class="gallery-grid mt-6 hidden grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!--
+            Save real EWA creatives / event activity photos to assets/images/ewa-01.jpg ... ewa-09.jpg (4:5, 960x1200 px JPEG <= 350 KB each), then uncomment:
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-01.jpg" data-caption="EWA Hair Freedom EXPO — Event graphic 01" aria-label="Enlarge EWA event graphic 01">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-01.jpg" alt="Enable Women Africa Hair Freedom EXPO event graphic 01" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-02.jpg" data-caption="EWA Hair Freedom EXPO — Social tile 02" aria-label="Enlarge EWA social tile 02">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-02.jpg" alt="Enable Women Africa Hair Freedom EXPO social tile 02" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social post</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-03.jpg" data-caption="EWA Hair Freedom EXPO — Short-form cover 03" aria-label="Enlarge EWA short-form cover 03">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-03.jpg" alt="Enable Women Africa Hair Freedom EXPO short-form video cover 03" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-04.jpg" data-caption="EWA Hair Freedom EXPO — Event moment 04" aria-label="Enlarge EWA event moment 04">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-04.jpg" alt="Enable Women Africa Hair Freedom EXPO event activity photo 04" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event photo</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">EXPO</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-05.jpg" data-caption="EWA Hair Freedom EXPO — Event creative 05" aria-label="Enlarge EWA event creative 05">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-05.jpg" alt="Enable Women Africa Hair Freedom EXPO event creative 05" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-06.jpg" data-caption="EWA Hair Freedom EXPO — Activity photo 06" aria-label="Enlarge EWA activity photo 06">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-06.jpg" alt="Enable Women Africa Hair Freedom EXPO activity photo 06" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event photo</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">EXPO</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-07.jpg" data-caption="EWA Hair Freedom EXPO — Poster graphic 07" aria-label="Enlarge EWA poster graphic 07">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-07.jpg" alt="Enable Women Africa Hair Freedom EXPO poster graphic 07" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event poster</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-08.jpg" data-caption="EWA Hair Freedom EXPO — Reels cover 08" aria-label="Enlarge EWA reels cover 08">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-08.jpg" alt="Enable Women Africa Hair Freedom EXPO reels cover 08" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card group overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+            <button type="button" class="lightbox-trigger relative block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/ewa-09.jpg" data-caption="EWA Hair Freedom EXPO — Activity photo 09" aria-label="Enlarge EWA activity photo 09">
+              <div class="aspect-[4/5] w-full overflow-hidden bg-sand/40">
+                <img src="assets/images/ewa-09.jpg" alt="Enable Women Africa Hair Freedom EXPO activity photo 09" width="960" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event photo</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">EXPO</span>
+            </figcaption>
+          </figure>
+          -->
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 05 SKILLS & CORE TOOLKIT (COMPACT BRIDGE BETWEEN WORK AND CLIMAX)     -->
+    <!-- 04 DESIGN & SOCIAL OUTPUTS — MASONRY WALL + COMPACT TOOLS STRIP       -->
     <!-- ===================================================================== -->
-    <section id="board-05" aria-labelledby="heading-board-05" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">05</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Skills &amp; Core Toolkit</span>
+    <section id="outputs" aria-labelledby="heading-outputs" class="border-b border-ink/15 bg-surface/60">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div class="mb-4 flex items-center gap-3">
+              <span class="font-mono text-xs font-medium text-accent">04</span>
+              <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">Gallery</span>
+            </div>
+            <h2 id="heading-outputs" class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
+              Design &amp; Social Outputs
+            </h2>
           </div>
-          <h2 id="heading-board-05" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Capabilities paired with concrete outputs
-          </h2>
+
+          <!-- Filter Chips (automatically displayed once real gallery tiles are uncommented and loaded) -->
+          <div id="outputsFilterBar" class="hidden flex-wrap items-center gap-2" role="group" aria-label="Filter outputs by format">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip rounded-full border border-ink/20 bg-paper px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-accent">All</button>
+            <button type="button" data-filter="social" aria-pressed="false" class="filter-chip rounded-full border border-ink/20 bg-paper px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-accent">Social</button>
+            <button type="button" data-filter="posters" aria-pressed="false" class="filter-chip rounded-full border border-ink/20 bg-paper px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-accent">Posters</button>
+            <button type="button" data-filter="video" aria-pressed="false" class="filter-chip rounded-full border border-ink/20 bg-paper px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-accent">Video covers</button>
+          </div>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-muted">
-          The practical skills and everyday platforms behind the work above, each tied directly to a real deliverable.
+
+        <!-- Typographic Strip (visible while 0 output tiles exist) -->
+        <div id="outputsEmptyStrip" class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink/15 pt-6 font-mono text-xs text-muted">
+          <span>Social Tiles</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Event Posters</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Reels Covers</span>
+          <span class="text-accent" aria-hidden="true">/</span>
+          <span>Short-Form Thumbnails</span>
+        </div>
+
+        <!-- Masonry Wall (8–12 real tiles). Global Pathways note:
+             Global Pathways had NO campaign and must never be called one.
+             Include a tile here ONLY if real design/social outputs exist from Global Pathways, labelled "Experience / Output". -->
+        <div id="outputsMasonry" class="masonry-wall mt-10 hidden">
+          <!--
+            Save real exported graphics to assets/images/output-01.jpg ... output-12.jpg (<= 350 KB each JPEG).
+            Choose data-category from: social | posters | video. Uncomment each <figure> as real files land:
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="social">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-01.jpg" data-caption="Social tile 01 — Canva" aria-label="Enlarge social tile 01">
+              <img src="assets/images/output-01.jpg" alt="Branded social media tile 01" width="1080" height="1080" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social tile</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="posters">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-02.jpg" data-caption="Event poster 02 — Canva" aria-label="Enlarge event poster 02">
+              <img src="assets/images/output-02.jpg" alt="Event poster design 02" width="1080" height="1350" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event poster</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="video">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-03.jpg" data-caption="Video cover 03 — CapCut" aria-label="Enlarge video cover 03">
+              <img src="assets/images/output-03.jpg" alt="Short-form video cover 03" width="1080" height="1920" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Reels cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="social">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-04.jpg" data-caption="Carousel slide 04 — Canva" aria-label="Enlarge carousel slide 04">
+              <img src="assets/images/output-04.jpg" alt="Social carousel graphic 04" width="1080" height="1350" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Carousel slide</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="posters">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-05.jpg" data-caption="Event poster 05 — Canva" aria-label="Enlarge event poster 05">
+              <img src="assets/images/output-05.jpg" alt="Event poster design 05" width="1080" height="1350" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="video">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-06.jpg" data-caption="Video thumbnail 06 — CapCut" aria-label="Enlarge video thumbnail 06">
+              <img src="assets/images/output-06.jpg" alt="Short-form video thumbnail 06" width="1080" height="1350" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Video cover</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">CapCut</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="social">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-07.jpg" data-caption="Social graphic 07 — Canva" aria-label="Enlarge social graphic 07">
+              <img src="assets/images/output-07.jpg" alt="Social media graphic 07" width="1080" height="1080" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Social graphic</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry-item output-tile group overflow-hidden rounded-2xl border border-ink/15 bg-surface" data-category="posters">
+            <button type="button" class="lightbox-trigger block w-full overflow-hidden text-left focus:outline-none" data-full-src="assets/images/output-08.jpg" data-caption="Event poster 08 — Canva" aria-label="Enlarge event poster 08">
+              <img src="assets/images/output-08.jpg" alt="Event poster design 08" width="1080" height="1350" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            </button>
+            <figcaption class="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
+              <span class="truncate text-xs font-medium text-ink">Event poster</span>
+              <span class="shrink-0 font-mono text-[11px] text-muted">Canva</span>
+            </figcaption>
+          </figure>
+          -->
+        </div>
+
+        <!-- Compact Tools Strip (small horizontal bar only — no standalone Skills/Tools text page) -->
+        <div class="mt-12 flex flex-col gap-4 rounded-2xl border border-ink/15 bg-paper px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Everyday Tools</p>
+          <ul class="flex flex-wrap gap-2">
+            <li class="rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">Canva</li>
+            <li class="rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">CapCut</li>
+            <li class="rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">Meta Ads</li>
+            <li class="rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">Microsoft 365</li>
+            <li class="rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">SharePoint</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 05 RECOGNITION — VISUAL PROOF WALL (CERT + PHOTOS + POSTS + STAT 90)  -->
+    <!-- ===================================================================== -->
+    <section id="recognition" aria-labelledby="heading-recognition" class="border-b border-ink/15 bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <!-- Section Heading -->
+        <div class="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div class="mb-4 flex items-center gap-3">
+              <span class="font-mono text-xs font-medium text-accent">05</span>
+              <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">NSW Parliament &amp; WSU</span>
+            </div>
+            <h2 id="heading-recognition" class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              Recognition
+            </h2>
+          </div>
+          <p class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted sm:self-end">
+            <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+              <path d="M9 6.75v4.5M6.75 9h4.5" stroke-linecap="round" />
+            </svg>
+            <span>Click any photo to enlarge</span>
+          </p>
+        </div>
+
+        <!-- Primary Proof Spread: Certificate + Group Presentation Photo (APPEAR ONCE ONLY) -->
+        <div class="grid gap-8 lg:grid-cols-2">
+          <!-- Photo 1: Certificate of Appreciation (object-contain prevents cropping text) -->
+          <figure class="group flex flex-col overflow-hidden rounded-3xl border border-ink/15 bg-surface">
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+              data-full-src="assets/images/ewa-parliament-certificate-2026-12-11.jpg"
+              data-caption="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
+              aria-label="Enlarge photo: Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
+            >
+              <div class="aspect-[4/3] w-full overflow-hidden bg-paper p-2.5">
+                <img
+                  src="assets/images/ewa-parliament-certificate-2026-12-11.jpg"
+                  alt="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  onerror="this.parentElement.classList.add('flex','items-center','justify-center','p-6'); this.outerHTML='<p class=&quot;font-mono text-xs text-muted text-center&quot;>Certificate photo unavailable right now.</p>';"
+                />
+              </div>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/85 px-3.5 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                Enlarge
+              </span>
+            </button>
+            <figcaption class="flex flex-1 flex-col justify-between border-t border-ink/10 p-5 sm:p-6">
+              <p class="font-serif text-xl text-ink">
+                Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026
+              </p>
+              <p class="mt-1.5 font-mono text-xs text-muted">
+                Hair Freedom EXPO &middot; Enable Women Africa (EWA)
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2: Group Presentation Photo -->
+          <figure class="group flex flex-col overflow-hidden rounded-3xl border border-ink/15 bg-surface">
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+              data-full-src="assets/images/ewa-parliament-group-2026-12-11.jpg"
+              data-caption="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026 — group presentation photo"
+              aria-label="Enlarge photo: Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026 — group presentation photo"
+            >
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src="assets/images/ewa-parliament-group-2026-12-11.jpg"
+                  alt="Group photo at the presentation of the Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  onerror="this.parentElement.classList.add('flex','items-center','justify-center','p-6'); this.outerHTML='<p class=&quot;font-mono text-xs text-muted text-center&quot;>Group photo unavailable right now.</p>';"
+                />
+              </div>
+              <span class="absolute bottom-4 right-4 rounded-full bg-ink/85 px-3.5 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                Enlarge
+              </span>
+            </button>
+            <figcaption class="flex flex-1 flex-col justify-between border-t border-ink/10 p-5 sm:p-6">
+              <p class="font-serif text-xl text-ink">
+                Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026
+              </p>
+              <p class="mt-1.5 font-mono text-xs text-muted">
+                Group presentation photo
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="mt-4 font-mono text-[11px] leading-relaxed text-muted">
+          Certificate of Appreciation acknowledging contribution to the EWA internship project &mdash; not an award or institutional endorsement.
         </p>
-      </div>
 
-      <!-- Compact 2x2 capability grid -->
-      <div class="grid gap-5 md:grid-cols-2">
-        <!-- Capability 1 -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Visual Design</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Canva</span>
-            </div>
-            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Canva</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Designing clean, on-brand visual assets that communicate key messages quickly across social feeds and event announcements.
-            </p>
-          </div>
-          <div class="mt-5 border-t border-ink/10 pt-3.5">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Branded social graphics and event content</p>
-          </div>
-        </article>
-
-        <!-- Capability 2 -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Video Production</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">CapCut</span>
-            </div>
-            <h3 class="mt-3 font-serif text-xl font-normal text-ink">CapCut Short-Form Video</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Structuring, pacing, captioning, and exporting vertical video edits suited for social channels and event highlights.
-            </p>
-          </div>
-          <div class="mt-5 border-t border-ink/10 pt-3.5">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Edited short-form social videos</p>
-          </div>
-        </article>
-
-        <!-- Capability 3 (verified Meta Ads capability definition — general ad performance review) -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Paid Social Review</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Meta Ads</span>
-            </div>
-            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Meta Ads Performance Review</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Checking live and completed ad performance in Meta Ads to spot what resonates and summarise clear recommendations.
-            </p>
-          </div>
-          <div class="mt-5 border-t border-ink/10 pt-3.5">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Reviewing campaign performance to inform next steps</p>
-          </div>
-        </article>
-
-        <!-- Capability 4 -->
-        <article class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-6">
-          <div>
-            <div class="flex items-center justify-between gap-4">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Marketing Operations</span>
-              <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] text-muted">Microsoft 365 / SharePoint</span>
-            </div>
-            <h3 class="mt-3 font-serif text-xl font-normal text-ink">Microsoft 365 / SharePoint</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">
-              Keeping folders structured, naming files consistently, and maintaining shared documents so teams can find what they need without friction.
-            </p>
-          </div>
-          <div class="mt-5 border-t border-ink/10 pt-3.5">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Proof Output</p>
-            <p class="mt-1 text-sm font-medium text-ink">Organised documents, shared files, and team workflows</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Core Toolkit Summary Strip (only verified tools — no other platforms claimed) -->
-      <div class="mt-6 flex flex-col gap-3 rounded-2xl border border-ink/15 bg-surface px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Core Toolkit</p>
-        <ul class="flex flex-wrap gap-2">
-          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Canva</li>
-          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">CapCut</li>
-          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Meta Ads</li>
-          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">Microsoft 365</li>
-          <li class="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 text-xs font-medium text-ink">SharePoint</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 06 RECOGNISED — NSW PARLIAMENT (CLIMAX — 1 OF 4)                      -->
-    <!-- ===================================================================== -->
-    <section id="board-06" aria-labelledby="heading-board-06" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">06</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Proof &amp; Recognition &middot; NSW Parliament</span>
-          </div>
-          <h2 id="heading-board-06" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Recognised &mdash; NSW Parliament
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          11 Dec 2026
-        </span>
-      </div>
-
-      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Following my contribution to the Enable Women Africa (EWA) internship project and Hair Freedom EXPO, I received a Certificate of Appreciation from Hon. Mark Buttigieg MLC, NSW Parliamentary Secretary for Work Health and Safety. The two photographs below document the certificate and the group presentation on 11 Dec 2026.
-        </p>
-        <p class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted sm:self-end">
-          <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <circle cx="9" cy="9" r="5.5" />
-            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
-            <path d="M9 6.75v4.5M6.75 9h4.5" stroke-linecap="round" />
-          </svg>
-          <span>Click a photo to enlarge.</span>
-        </p>
-      </div>
-
-      <!-- Both real photographs live here ONCE only (never duplicated on the cover, Board 04, or Board 07). -->
-      <!-- TODO (Gate 2): Update width/height attributes below to match the exact natural pixel dimensions of the downloaded originals. -->
-      <div class="grid gap-8 lg:grid-cols-2">
-        <!-- Photo 1: Certificate (local path; object-contain prevents cropping text) -->
-        <figure class="group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
-          <button
-            type="button"
-            class="lightbox-trigger relative block w-full overflow-hidden bg-sand/50 text-left focus:outline-none"
-            data-full-src="assets/images/ewa-parliament-certificate-2026-12-11.jpg"
-            data-caption="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
-            aria-label="Enlarge photo: Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
-          >
-            <div class="aspect-[4/3] w-full overflow-hidden bg-paper p-2">
-              <img
-                src="assets/images/ewa-parliament-certificate-2026-12-11.jpg"
-                alt="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
-                width="1600"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                onerror="this.parentElement.classList.add('flex','items-center','justify-center','p-6'); this.outerHTML='<p class=&quot;font-mono text-xs text-muted text-center&quot;>Certificate photo unavailable right now. Please refresh to try again.</p>';"
-              />
-            </div>
-            <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
-              Enlarge
-            </span>
-          </button>
-          <figcaption class="flex flex-1 flex-col justify-between border-t border-ink/10 p-5 sm:p-6">
-            <p class="font-serif text-lg text-ink">
-              Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026
-            </p>
-            <p class="mt-1.5 font-mono text-xs text-muted">
-              Documented recognition for Hair Freedom EXPO contribution
-            </p>
-          </figcaption>
-        </figure>
-
-        <!-- Photo 2: Group Photo (local path) -->
-        <figure class="group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
-          <button
-            type="button"
-            class="lightbox-trigger relative block w-full overflow-hidden bg-sand/50 text-left focus:outline-none"
-            data-full-src="assets/images/ewa-parliament-group-2026-12-11.jpg"
-            data-caption="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026 — group presentation photo"
-            aria-label="Enlarge photo: Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026 — group presentation photo"
-          >
-            <div class="aspect-[4/3] w-full overflow-hidden">
-              <img
-                src="assets/images/ewa-parliament-group-2026-12-11.jpg"
-                alt="Group photo at the presentation of the Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
-                width="1600"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                onerror="this.parentElement.classList.add('flex','items-center','justify-center','p-6'); this.outerHTML='<p class=&quot;font-mono text-xs text-muted text-center&quot;>Group photo unavailable right now. Please refresh to try again.</p>';"
-              />
-            </div>
-            <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
-              Enlarge
-            </span>
-          </button>
-          <figcaption class="flex flex-1 flex-col justify-between border-t border-ink/10 p-5 sm:p-6">
-            <p class="font-serif text-lg text-ink">
-              Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026
-            </p>
-            <p class="mt-1.5 font-mono text-xs text-muted">
-              Group photo from the certificate presentation
-            </p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <p class="mt-5 font-mono text-[11px] leading-relaxed text-muted">
-        Factual documentation of a Certificate of Appreciation acknowledging project contribution; not an award or an institutional endorsement by NSW Parliament.
-      </p>
-
-      <!-- TODO (Gate 2): Add Hon. Mark Buttigieg MLC Facebook post link (and optional cropped screenshot) ONLY after exact URL, date, and real screenshot are verified. -->
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 07 RECOGNISED — WSU BUSINESS SCHOOL (CLIMAX — 2 OF 4)                 -->
-    <!-- ===================================================================== -->
-    <section id="board-07" aria-labelledby="heading-board-07" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">07</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Proof &amp; Recognition &middot; WSU Business School</span>
-          </div>
-          <h2 id="heading-board-07" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Recognised &mdash; WSU Business School
-          </h2>
-        </div>
-        <!-- TODO (Gate 2): Add exact verified post date pill here ONLY after confirming the timestamp directly on the live WSU LinkedIn post. -->
-      </div>
-
-      <!-- Anti-duplication: Drive photos are NOT repeated here. Kavini Hansika and Samuel Agyemang stay named (Gate 1 approved 17 Dec 2026). -->
-      <!-- TODO (Gate 2): Add @wsu.businessschool Instagram and Estee Ch'ng, PhD LinkedIn links and/or cropped real screenshots ONLY after exact URLs, dates, and files are verified. -->
-      <div class="rounded-2xl border border-ink/15 bg-surface p-7 sm:p-10">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-8">
-            <p class="text-sm leading-relaxed text-ink/90 sm:text-base">
-              Western Sydney University Business School shared the Enable Women Africa (EWA) internship recognition on its LinkedIn page. The post highlighted the project team&mdash;Jin Hong Eyu, Kavini Hansika, and Samuel Agyemang&mdash;who were guided by Estee Ch&rsquo;ng, PhD, and recognised by Hon. Mark Buttigieg, NSW Parliamentary Secretary for Work Health and Safety. A direct link to the original post is included below as verification of the public coverage.
-            </p>
-            <p class="mt-4 font-mono text-[11px] leading-relaxed text-muted">
-              Shared as factual documentation of public coverage of our student internship project, not an institutional endorsement.
-            </p>
-          </div>
-
-          <div class="lg:col-span-4 lg:flex lg:justify-end">
-            <a
-              href="https://au.linkedin.com/posts/wsu-business-school_a-proud-moment-for-the-wsu-business-school-activity-7539056808657637377-hK6L"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3.5 text-center text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent lg:w-auto"
-            >
-              <span>Read WSU Business School LinkedIn Post</span>
-              <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 08 INVITED — WSU VIDEO CAMPAIGN (WSU'S CAMPAIGN, NOT JIN'S)           -->
-    <!-- ===================================================================== -->
-    <section id="board-08" aria-labelledby="heading-board-08" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">08</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Invited &middot; WSU Video Campaign</span>
-          </div>
-          <h2 id="heading-board-08" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Invited &mdash; WSU video campaign
-          </h2>
-        </div>
-        <span class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-surface px-4 py-1.5 font-mono text-xs text-accent">
-          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-          Filming Completed
-        </span>
-      </div>
-
-      <!-- No empty image frame or release link until a real cleared photo and/or official release exists. -->
-      <!-- TODO (Gate 2): Add WSU campaign title, filming date, cleared behind-the-scenes image, or release link ONLY after verified. Keep wording "filming completed" until release is confirmed. -->
-      <div class="rounded-2xl border border-ink/15 bg-surface p-7 sm:p-10">
-        <div class="grid gap-6 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-9">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Current Status</p>
-            <p class="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">
-              I was invited to participate in a Western Sydney University video campaign, with filming completed. Campaign details and a direct link will be added once the video is officially released.
-            </p>
-          </div>
-          <div class="border-t border-ink/10 pt-4 md:col-span-3 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">Stage</p>
-            <p class="mt-1 font-serif text-xl text-ink">Filming completed</p>
-            <p class="mt-1 font-mono text-[11px] text-muted">Release link pending official launch</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 09 EDUCATION & ACADEMIC RESULT (CLIMAX CAPSTONE — 4 OF 4)             -->
-    <!-- ===================================================================== -->
-    <!-- BUSM3084 result 90 sits HERE ONLY — never duplicated elsewhere, no grade label or term/year until confirmed. -->
-    <!-- TODO (Gate 2): Optionally append confirmed term/year and official grade label once verified. -->
-    <section id="board-09" aria-labelledby="heading-board-09" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">09</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Education &amp; Academic Result</span>
-          </div>
-          <h2 id="heading-board-09" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Western Sydney University
-          </h2>
-        </div>
-        <span class="rounded-full border border-ink/15 bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Final Year
-        </span>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-12">
-        <!-- Degree Details & Profile Link -->
-        <div class="flex flex-col justify-between rounded-2xl border border-ink/15 bg-surface p-7 sm:p-8 lg:col-span-6">
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Degree</p>
-            <h3 class="mt-3 font-serif text-2xl font-normal text-ink">
-              Bachelor of Business &mdash; Marketing &amp; MarTech
+        <!-- University & Community Posts (real screenshots auto-appear above text when files exist; Instagram & Facebook stay hidden until URL + date + screenshot arrive) -->
+        <div class="mt-14 border-t border-ink/15 pt-12">
+          <div class="mb-7 flex flex-wrap items-baseline justify-between gap-4">
+            <h3 class="font-serif text-2xl font-normal text-ink sm:text-3xl">
+              Public Posts
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-              Western Sydney University (WSU) &middot; Final Year
+            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">
+              Original LinkedIn coverage
             </p>
           </div>
 
-          <div class="mt-7 border-t border-ink/10 pt-5">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-muted">Professional Profile</p>
-            <a
-              href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accentDark"
-            >
-              <span>Connect on LinkedIn</span>
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+          <div id="recognitionPostGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+            <!-- CARD (b): WSU Business School — LinkedIn (EXACT supplied short link; no calendar date until screenshot shows it) -->
+            <article class="recognition-card group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+              <button
+                type="button"
+                class="recognition-shot-btn lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+                data-full-src="assets/images/recognition-wsu-linkedin.jpg"
+                data-caption="WSU Business School LinkedIn post recognising Jin Hong Eyu, Kavini Hansika, and Samuel Agyemang"
+                aria-label="Enlarge screenshot: WSU Business School LinkedIn post"
+              >
+                <div class="aspect-[4/5] w-full overflow-hidden bg-paper">
+                  <img
+                    src="assets/images/recognition-wsu-linkedin.jpg"
+                    alt="Screenshot of WSU Business School LinkedIn post recognising Jin Hong Eyu, Kavini Hansika, and Samuel Agyemang for the EWA internship project"
+                    width="960"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    class="recognition-shot-img h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                  Enlarge
+                </span>
+              </button>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent">LinkedIn</span>
+                  <h4 class="mt-3 font-serif text-xl font-normal text-ink">WSU Business School</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">
+                    Shared recognition from Hon. Mark Buttigieg for Jin Hong Eyu, Kavini Hansika, and Samuel Agyemang on the EWA internship project, guided by Estee Ch&rsquo;ng, PhD.
+                  </p>
+                </div>
+                <div class="mt-5 border-t border-ink/10 pt-4">
+                  <a
+                    href="https://lnkd.in/p/gZmdmsby"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accentDark"
+                  >
+                    <span>View post</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD (a): Estee Ch'ng, PhD — LinkedIn (EXACT supplied short link; screenshot still to be supplied; no calendar date until screenshot shows it) -->
+            <article class="recognition-card group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+              <button
+                type="button"
+                class="recognition-shot-btn lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+                data-full-src="assets/images/recognition-estee-linkedin.jpg"
+                data-caption="Estee Ch'ng, PhD LinkedIn post recognising the EWA student internship team"
+                aria-label="Enlarge screenshot: Estee Ch'ng, PhD LinkedIn post"
+              >
+                <div class="aspect-[4/5] w-full overflow-hidden bg-paper">
+                  <img
+                    src="assets/images/recognition-estee-linkedin.jpg"
+                    alt="Screenshot of Estee Ch'ng, PhD LinkedIn post recognising the EWA student internship team"
+                    width="960"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    class="recognition-shot-img h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">
+                  Enlarge
+                </span>
+              </button>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent">LinkedIn</span>
+                  <h4 class="mt-3 font-serif text-xl font-normal text-ink">Estee Ch&rsquo;ng, PhD</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">
+                    Academic supervisor post recognising the student internship team following the NSW Parliament appreciation event.
+                  </p>
+                </div>
+                <div class="mt-5 border-t border-ink/10 pt-4">
+                  <a
+                    href="https://lnkd.in/p/g2NnUkj6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accentDark"
+                  >
+                    <span>View post</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!--
+              CARD (c): WSU Business School — Instagram @wsu.businessschool (INACTIVE until Hong supplies real screenshot + supplied URL + date)
+              Save cropped screenshot to: assets/images/recognition-wsu-instagram.jpg (4:5 portrait, 960x1200 px, <= 350 KB JPEG)
+              Replace SUPPLIED_URL and SHOWN_DATE only after Muse click-verifies the link.
+
+            <article class="recognition-card group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+              <button
+                type="button"
+                class="recognition-shot-btn lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+                data-full-src="assets/images/recognition-wsu-instagram.jpg"
+                data-caption="WSU Business School (@wsu.businessschool) — Instagram post, SHOWN_DATE"
+                aria-label="Enlarge screenshot: WSU Business School Instagram post"
+              >
+                <div class="aspect-[4/5] w-full overflow-hidden bg-paper">
+                  <img src="assets/images/recognition-wsu-instagram.jpg" alt="Screenshot of @wsu.businessschool Instagram post" width="960" height="1200" loading="lazy" decoding="async" class="recognition-shot-img h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]" />
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">Enlarge</span>
+              </button>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent">Instagram</span>
+                    <span class="font-mono text-[11px] text-muted">SHOWN_DATE</span>
+                  </div>
+                  <h4 class="mt-3 font-serif text-xl font-normal text-ink">@wsu.businessschool</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">Instagram post highlighting the EWA internship recognition.</p>
+                </div>
+                <div class="mt-5 border-t border-ink/10 pt-4">
+                  <a href="SUPPLIED_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accentDark">
+                    <span>View post</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            -->
+
+            <!--
+              CARD (d): Hon. Mark Buttigieg MLC — Facebook (INACTIVE until Hong supplies real screenshot + supplied URL + date)
+              Save cropped screenshot to: assets/images/recognition-mark-facebook.jpg (4:5 portrait, 960x1200 px, <= 350 KB JPEG)
+              Replace SUPPLIED_URL and SHOWN_DATE only after Muse click-verifies the link.
+
+            <article class="recognition-card group flex flex-col overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+              <button
+                type="button"
+                class="recognition-shot-btn lightbox-trigger relative block w-full overflow-hidden bg-sand/40 text-left focus:outline-none"
+                data-full-src="assets/images/recognition-mark-facebook.jpg"
+                data-caption="Hon. Mark Buttigieg MLC — Facebook post, SHOWN_DATE"
+                aria-label="Enlarge screenshot: Hon. Mark Buttigieg MLC Facebook post"
+              >
+                <div class="aspect-[4/5] w-full overflow-hidden bg-paper">
+                  <img src="assets/images/recognition-mark-facebook.jpg" alt="Screenshot of Hon. Mark Buttigieg MLC Facebook post" width="960" height="1200" loading="lazy" decoding="async" class="recognition-shot-img h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]" />
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px] text-surface backdrop-blur-sm transition-colors group-hover:bg-accent">Enlarge</span>
+              </button>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full border border-ink/15 bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent">Facebook</span>
+                    <span class="font-mono text-[11px] text-muted">SHOWN_DATE</span>
+                  </div>
+                  <h4 class="mt-3 font-serif text-xl font-normal text-ink">Hon. Mark Buttigieg MLC</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">Public post noting the EWA Certificate of Appreciation presentation.</p>
+                </div>
+                <div class="mt-5 border-t border-ink/10 pt-4">
+                  <a href="SUPPLIED_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accentDark">
+                    <span>View post</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            -->
           </div>
         </div>
 
-        <!-- Highlighted Unit Result (exact wording: Result: 90; NO grade label or term/year) -->
-        <div class="flex flex-col justify-between rounded-2xl border border-accent/35 bg-surface p-7 sm:p-8 lg:col-span-6">
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Highlighted Unit Result</p>
-            <p class="mt-4 font-serif text-5xl font-normal tracking-tight text-ink sm:text-6xl">
-              90
-            </p>
-            <p class="mt-3 text-base font-medium text-ink">
-              BUSM3084 Professional Business Experience &mdash; Result: 90
+        <!-- Bottom Recognition Row: WSU Video Invitation + Bold Visual Academic Stat (BUSM3084 ONCE ONLY, no grade label/term) -->
+        <div class="mt-8 grid gap-6 lg:grid-cols-12">
+          <!-- WSU Video Campaign Invitation (WSU's campaign; no release claim) -->
+          <div class="flex flex-col justify-between rounded-3xl border border-ink/15 bg-surface p-7 sm:p-9 lg:col-span-7">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Western Sydney University</span>
+              <h3 class="mt-3 font-serif text-2xl font-normal text-ink sm:text-3xl">
+                Invited to film for a WSU video campaign
+              </h3>
+              <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                Invited by Western Sydney University to take part in filming for a university video campaign. Title and link will follow once officially released.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bold Visual Stat: 90 (EXACTLY ONCE on entire site; NO grade label or term/year) -->
+          <div class="flex flex-col justify-between rounded-3xl bg-ink p-7 text-surface sm:p-9 lg:col-span-5">
+            <div class="flex items-start justify-between gap-4">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-surface/75">Western Sydney University</p>
+              <span class="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+            </div>
+            <div class="my-5">
+              <p class="font-serif text-7xl font-normal leading-none tracking-tight text-surface sm:text-8xl">
+                90
+              </p>
+              <p class="mt-3 text-sm font-medium text-surface">
+                BUSM3084 Professional Business Experience &mdash; Result: 90
+              </p>
+            </div>
+            <p class="border-t border-surface/15 pt-4 font-mono text-[11px] text-surface/75">
+              Bachelor of Business &mdash; Marketing &amp; MarTech (Final Year)
             </p>
           </div>
-          <p class="mt-6 border-t border-ink/10 pt-4 font-mono text-[11px] leading-relaxed text-muted">
-            User-supplied numerical result; displayed without a grade label or term/year until officially confirmed.
-          </p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 10 JOURNEY MAP 2023–2026 (MOVED NEAR END, AFTER CLIMAX)               -->
+    <!-- 06 TIMELINE (2023–2026) — COMPACT & LATE                              -->
     <!-- ===================================================================== -->
-    <section id="board-10" aria-labelledby="heading-board-10" class="border-b border-ink/15 py-16 sm:py-24">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="mb-3 flex items-center gap-3">
-            <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">10</span>
-            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">Journey Map 2023–2026</span>
+    <section id="timeline" aria-labelledby="heading-timeline" class="border-b border-ink/15 bg-surface/60">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="mb-3 flex items-center gap-3">
+              <span class="font-mono text-xs font-medium text-accent">06</span>
+              <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-muted">2023–2026</span>
+            </div>
+            <h2 id="heading-timeline" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+              Timeline
+            </h2>
           </div>
-          <h2 id="heading-board-10" class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            How my foundation has been built
-          </h2>
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-muted">
-          A factual timeline of the workplaces and community roles that shaped my communication, content creation, and operational habits.
-        </p>
-      </div>
 
-      <!-- Visual Timeline Map -->
-      <div class="relative mt-10">
-        <!-- Vertical guide line on mobile/tablet, horizontal line on large screens -->
-        <div class="absolute bottom-6 left-4 top-6 w-px bg-ink/15 lg:hidden" aria-hidden="true"></div>
-        <div class="hidden lg:block lg:absolute lg:left-0 lg:right-0 lg:top-5 lg:h-px lg:bg-ink/15" aria-hidden="true"></div>
-
-        <ol class="grid gap-6 lg:grid-cols-5 lg:gap-5">
-          <!-- Stop 1 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">2023 Onwards</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Lingo / Alphabet</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Early foundation building workplace reliability, clear communication, and everyday customer-facing habits.
-              </p>
-            </div>
+        <!-- Compact horizontal ruled rows (minimal, not a heavy resume page) -->
+        <ol class="divide-y divide-ink/15 border-y border-ink/15">
+          <li class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs text-accent sm:col-span-3 lg:col-span-2">2023 Onwards</span>
+            <span class="font-serif text-xl text-ink sm:col-span-3 lg:col-span-3">Lingo / Alphabet</span>
+            <span class="text-sm text-muted sm:col-span-6 lg:col-span-7">Early foundation in workplace reliability and clear communication.</span>
           </li>
-
-          <!-- Stop 2 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Sep–Dec 2024</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Global Pathways</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Handled student and parent enquiries, prepared and organised documents, and communicated bilingually.
-              </p>
-            </div>
+          <li class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs text-accent sm:col-span-3 lg:col-span-2">Sep–Dec 2024</span>
+            <span class="font-serif text-xl text-ink sm:col-span-3 lg:col-span-3">Global Pathways</span>
+            <span class="text-sm text-muted sm:col-span-6 lg:col-span-7">Student and parent enquiries, document organisation, and bilingual communication.</span>
           </li>
-
-          <!-- Stop 3 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Dec 2025–Feb 2026</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">FlowsGo</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Created branded social content, reviewed Meta Ads performance, and supported customer consultation.
-              </p>
-            </div>
+          <li class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs text-accent sm:col-span-3 lg:col-span-2">Dec 2025–Feb 2026</span>
+            <span class="font-serif text-xl text-ink sm:col-span-3 lg:col-span-3">FlowsGo</span>
+            <span class="text-sm text-muted sm:col-span-6 lg:col-span-7">Branded social content, Meta Ads review, and customer consultation.</span>
           </li>
-
-          <!-- Stop 4 (brief factual role line — no duplicated recognition paragraph) -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper lg:left-0 lg:top-3" aria-hidden="true">
-              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-            </span>
-            <div class="flex h-full flex-col rounded-2xl border border-ink/15 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Apr 2026–Present</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">EWA</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Contributed event content creation for Hair Freedom EXPO as part of the Enable Women Africa (EWA) internship project.
-              </p>
-            </div>
+          <li class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs text-accent sm:col-span-3 lg:col-span-2">Apr 2026–Present</span>
+            <span class="font-serif text-xl text-ink sm:col-span-3 lg:col-span-3">EWA</span>
+            <span class="text-sm text-muted sm:col-span-6 lg:col-span-7">Hair Freedom EXPO content creation and community event support.</span>
           </li>
-
-          <!-- Stop 5 -->
-          <li class="relative pl-12 lg:pl-0 lg:pt-12">
-            <span class="absolute left-2 top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ink bg-accent lg:left-0 lg:top-3" aria-hidden="true"></span>
-            <div class="flex h-full flex-col rounded-2xl border border-accent/35 bg-surface p-5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Aug 2026–Present</span>
-              <h3 class="mt-2 font-serif text-xl font-medium text-ink">Montefiore</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                Current role alongside final-year university study, maintaining dependable service, organisation, and teamwork.
-              </p>
-            </div>
+          <li class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+            <span class="font-mono text-xs text-accent sm:col-span-3 lg:col-span-2">Aug 2026–Present</span>
+            <span class="font-serif text-xl text-ink sm:col-span-3 lg:col-span-3">Montefiore</span>
+            <span class="text-sm text-muted sm:col-span-6 lg:col-span-7">Current role alongside final-year university study in Sydney.</span>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 11 CLOSING CTA                                                        -->
+    <!-- 07 CONTACT — BIG CLOSING CALL TO ACTION                               -->
     <!-- ===================================================================== -->
-    <section id="board-11" aria-labelledby="heading-board-11" class="py-16 sm:py-24">
-      <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 lg:p-16">
-        <div class="mb-6 flex items-center gap-3">
-          <span class="font-mono text-xs font-medium uppercase tracking-widest text-accent">11</span>
-          <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
-          <span class="font-mono text-xs uppercase tracking-widest text-muted">Closing Invitation</span>
-        </div>
-
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-8">
-            <h2 id="heading-board-11" class="font-serif text-3xl font-normal leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              Looking for a dependable junior in Marketing or MarTech in Sydney?
-            </h2>
-            <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              I would love to connect about junior marketing, content, or MarTech opportunities across Sydney. If you are building a team that values clear communication, practical content output, and organised workflows, feel free to reach out directly.
-            </p>
-
-            <!-- Email & LinkedIn Actions -->
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="mailto:eyujinhong.work@gmail.com"
-                class="inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-accentDark"
-              >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
-                  <path d="M3.5 6l6.5 4.75L16.5 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>eyujinhong.work@gmail.com</span>
-              </a>
-
-              <button
-                id="copyEmailBtn"
-                type="button"
-                aria-live="polite"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                <span id="copyEmailText">Copy Email</span>
-              </button>
-
-              <a
-                href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                <span>LinkedIn</span>
-                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-            </div>
+    <section id="contact" aria-labelledby="heading-contact" class="bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 lg:p-16">
+          <div class="mb-6 flex items-center gap-3">
+            <span class="font-mono text-xs font-medium text-accent">07</span>
+            <span class="h-px w-8 bg-ink/25" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-muted">Contact</span>
           </div>
 
-          <div class="lg:col-span-4 lg:text-right">
-            <p class="font-mono text-xs uppercase tracking-widest text-muted">Based in</p>
-            <p class="mt-1 font-serif text-xl text-ink">Sydney, NSW</p>
-            <a href="#board-01" class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
-              <span>Back to top</span>
-              <span aria-hidden="true">&uarr;</span>
-            </a>
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8">
+              <h2 id="heading-contact" class="font-serif text-4xl font-normal leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+                Let&rsquo;s make something <span class="italic text-accent">clear &amp; memorable</span>.
+              </h2>
+              <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                Open to junior marketing, social media, content, and MarTech opportunities in Sydney.
+              </p>
+
+              <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="mailto:eyujinhong.work@gmail.com"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-surface shadow-sm transition-colors hover:bg-accentDark"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                    <path d="M3.5 6l6.5 4.75L16.5 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>eyujinhong.work@gmail.com</span>
+                </a>
+
+                <button
+                  id="copyEmailBtn"
+                  type="button"
+                  aria-live="polite"
+                  class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-ink/20 bg-paper px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span id="copyEmailText">Copy Email</span>
+                </button>
+
+                <a
+                  href="https://www.linkedin.com/in/jin-hong-eyu-3974a132a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-ink/20 bg-paper px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 lg:text-right">
+              <p class="font-mono text-xs uppercase tracking-widest text-muted">Based in</p>
+              <p class="mt-1 font-serif text-2xl text-ink">Sydney, NSW</p>
+              <a href="#top" class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
+                <span>Back to top</span>
+                <span aria-hidden="true">&uarr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1013,13 +1386,13 @@
 
   <!-- Footer -->
   <footer class="border-t border-ink/15 bg-paper">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:px-8 lg:px-12">
       <p class="font-serif text-base text-ink">Jin Hong Eyu</p>
-      <p class="font-mono">Sydney &middot; Marketing &amp; MarTech Portfolio</p>
+      <p class="font-mono">Sydney &middot; Marketing &amp; Social Media Designer</p>
     </div>
   </footer>
 
-  <!-- Lightbox Overlay for Board 06 Visual Proof -->
+  <!-- Fixed Dark Lightbox Overlay (photos, creatives, outputs, screenshots) -->
   <div
     id="lightbox"
     role="dialog"
@@ -1035,21 +1408,21 @@
         <button
           id="lightboxClose"
           type="button"
-          class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-surface/30 bg-ink px-4 py-2 font-mono text-xs text-surface shadow-md transition-colors hover:border-accent hover:bg-accent"
-          aria-label="Close enlarged photo"
+          class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-surface/30 bg-ink px-4 py-2 font-mono text-xs text-surface shadow-md transition-colors hover:border-accent hover:bg-accent"
+          aria-label="Close enlarged view"
         >
           <span>Close</span>
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
 
-      <!-- Enlarged Image -->
+      <!-- Enlarged Image (uncropped object-contain for crisp legibility) -->
       <div class="flex min-h-0 shrink items-center justify-center overflow-hidden rounded-2xl border border-surface/20 bg-ink shadow-2xl">
         <img
           id="lightboxImg"
           src=""
           alt=""
-          class="max-h-[65vh] w-auto max-w-full object-contain sm:max-h-[70vh]"
+          class="max-h-[68vh] w-auto max-w-full object-contain sm:max-h-[72vh]"
         />
       </div>
 
@@ -1061,13 +1434,185 @@
     </div>
   </div>
 
-  <!-- Interactive Scripts: Mobile Navigation, Lightbox, Copy Email -->
+  <!-- Interactive Scripts: Portrait Fallback, Galleries, Outputs Filter, Recognition Screenshots, Nav, Lightbox, Copy Email -->
   <script>
     (function () {
       'use strict';
 
       /* -------------------------------------------------------------------
-       * 1. Mobile Navigation Toggle
+       * 1. Solo Cover Portrait — Graceful Activation / Clean Removal
+       * ------------------------------------------------------------------- */
+      const coverLayout = document.getElementById('coverLayout');
+      const coverPortraitFigure = document.getElementById('coverPortraitFigure');
+      const coverPortraitImg = document.getElementById('coverPortraitImg');
+
+      function activatePortrait() {
+        if (!coverLayout || !coverPortraitFigure) return;
+        coverPortraitFigure.removeAttribute('aria-hidden');
+        coverLayout.classList.add('has-portrait');
+      }
+
+      function removePortrait() {
+        if (coverLayout) coverLayout.classList.remove('has-portrait');
+        if (coverPortraitFigure && coverPortraitFigure.parentNode) {
+          coverPortraitFigure.parentNode.removeChild(coverPortraitFigure);
+        }
+      }
+
+      if (coverPortraitImg) {
+        coverPortraitImg.addEventListener('load', function () {
+          if (coverPortraitImg.naturalWidth > 0) activatePortrait();
+          else removePortrait();
+        });
+        coverPortraitImg.addEventListener('error', removePortrait);
+        if (coverPortraitImg.complete) {
+          if (coverPortraitImg.naturalWidth > 0) activatePortrait();
+          else removePortrait();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Cover Campaign Thumbnail Strip (auto-shows when thumbs exist)
+       * ------------------------------------------------------------------- */
+      const coverThumbStrip = document.getElementById('coverThumbStrip');
+      if (coverThumbStrip) {
+        function syncCoverThumbs() {
+          const thumbs = coverThumbStrip.querySelectorAll('.cover-thumb');
+          if (thumbs.length > 0) {
+            coverThumbStrip.classList.remove('hidden');
+            coverThumbStrip.removeAttribute('aria-hidden');
+          } else {
+            coverThumbStrip.classList.add('hidden');
+            coverThumbStrip.setAttribute('aria-hidden', 'true');
+          }
+        }
+        coverThumbStrip.querySelectorAll('.cover-thumb img').forEach(function (img) {
+          const thumb = img.closest('.cover-thumb');
+          img.addEventListener('error', function () {
+            if (thumb && thumb.parentNode) thumb.parentNode.removeChild(thumb);
+            syncCoverThumbs();
+          });
+          if (img.complete && img.naturalWidth === 0) {
+            if (thumb && thumb.parentNode) thumb.parentNode.removeChild(thumb);
+          }
+        });
+        syncCoverThumbs();
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. Campaign Visual Sections (FlowsGo & EWA)
+       *    Shows typographic strip when 0 real images exist; reveals hero +
+       *    gallery grid and hides strip once >= 1 image is present.
+       * ------------------------------------------------------------------- */
+      document.querySelectorAll('[data-gallery-section]').forEach(function (section) {
+        const heroWrap = section.querySelector('.gallery-hero-wrap');
+        const grid = section.querySelector('.gallery-grid');
+        const emptyStrip = section.querySelector('.gallery-empty-strip');
+
+        function syncGallerySection() {
+          const heroCards = heroWrap ? heroWrap.querySelectorAll('.media-card').length : 0;
+          const gridCards = grid ? grid.querySelectorAll('.media-card').length : 0;
+
+          if (heroWrap) {
+            heroWrap.classList.toggle('hidden', heroCards === 0);
+          }
+          if (grid) {
+            grid.classList.toggle('hidden', gridCards === 0);
+            grid.classList.toggle('grid', gridCards > 0);
+          }
+          if (emptyStrip) {
+            emptyStrip.classList.toggle('hidden', heroCards + gridCards > 0);
+          }
+        }
+
+        section.querySelectorAll('.media-card img').forEach(function (img) {
+          const card = img.closest('.media-card');
+          img.addEventListener('error', function () {
+            if (card && card.parentNode) card.parentNode.removeChild(card);
+            syncGallerySection();
+          });
+          if (img.complete && img.naturalWidth === 0) {
+            if (card && card.parentNode) card.parentNode.removeChild(card);
+          }
+        });
+
+        syncGallerySection();
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. Outputs Masonry Wall & Filter Chips (Social / Posters / Video)
+       * ------------------------------------------------------------------- */
+      const outputsFilterBar = document.getElementById('outputsFilterBar');
+      const outputsEmptyStrip = document.getElementById('outputsEmptyStrip');
+      const outputsMasonry = document.getElementById('outputsMasonry');
+      const filterChips = document.querySelectorAll('.filter-chip');
+
+      function syncOutputsSection() {
+        if (!outputsMasonry) return;
+        const tiles = outputsMasonry.querySelectorAll('.output-tile').length;
+        const hasTiles = tiles > 0;
+        outputsMasonry.classList.toggle('hidden', !hasTiles);
+        if (outputsFilterBar) {
+          outputsFilterBar.classList.toggle('hidden', !hasTiles);
+          outputsFilterBar.classList.toggle('flex', hasTiles);
+        }
+        if (outputsEmptyStrip) {
+          outputsEmptyStrip.classList.toggle('hidden', hasTiles);
+        }
+      }
+
+      if (outputsMasonry) {
+        outputsMasonry.querySelectorAll('.output-tile img').forEach(function (img) {
+          const tile = img.closest('.output-tile');
+          img.addEventListener('error', function () {
+            if (tile && tile.parentNode) tile.parentNode.removeChild(tile);
+            syncOutputsSection();
+          });
+          if (img.complete && img.naturalWidth === 0) {
+            if (tile && tile.parentNode) tile.parentNode.removeChild(tile);
+          }
+        });
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const filter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn === chip));
+          });
+          if (!outputsMasonry) return;
+          outputsMasonry.querySelectorAll('.output-tile').forEach(function (tile) {
+            const match = filter === 'all' || tile.getAttribute('data-category') === filter;
+            tile.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      syncOutputsSection();
+
+      /* -------------------------------------------------------------------
+       * 5. Recognition Post Screenshot Graceful Handling
+       *    If a post screenshot file is missing, removes ONLY its image button
+       *    so zero broken-image icon or empty frame renders while the clean
+       *    editorial post card + verified "View post" link remain intact.
+       * ------------------------------------------------------------------- */
+      document.querySelectorAll('.recognition-shot-btn').forEach(function (btn) {
+        const img = btn.querySelector('.recognition-shot-img');
+        if (!img) {
+          if (btn.parentNode) btn.parentNode.removeChild(btn);
+          return;
+        }
+        function removeShot() {
+          if (btn.parentNode) btn.parentNode.removeChild(btn);
+        }
+        img.addEventListener('error', removeShot);
+        if (img.complete && img.naturalWidth === 0) {
+          removeShot();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. Mobile Navigation Toggle
        * ------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileMenu = document.getElementById('mobileMenu');
@@ -1095,13 +1640,12 @@
       });
 
       /* -------------------------------------------------------------------
-       * 2. Visual Proof Lightbox (Click-to-Enlarge, Close Button, Escape)
+       * 7. Fixed Lightbox (delegated click handler, Close button, Escape)
        * ------------------------------------------------------------------- */
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxCaption = document.getElementById('lightboxCaption');
       const lightboxClose = document.getElementById('lightboxClose');
-      const triggers = document.querySelectorAll('.lightbox-trigger');
       let lastFocusedElement = null;
 
       function openLightbox(src, caption) {
@@ -1114,13 +1658,11 @@
         lightbox.classList.remove('lightbox-hidden');
         lightbox.classList.add('lightbox-open');
         document.body.style.overflow = 'hidden';
-        if (lightboxClose) {
-          lightboxClose.focus();
-        }
+        if (lightboxClose) lightboxClose.focus();
       }
 
       function closeLightbox() {
-        if (!lightbox || !lightboxImg) return;
+        if (!lightbox) return;
         lightbox.setAttribute('aria-hidden', 'true');
         lightbox.classList.remove('lightbox-open');
         lightbox.classList.add('lightbox-hidden');
@@ -1130,30 +1672,25 @@
         }
       }
 
-      triggers.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const src = btn.getAttribute('data-full-src');
-          const caption = btn.getAttribute('data-caption') || '';
-          if (src) {
-            openLightbox(src, caption);
-          }
-        });
+      document.addEventListener('click', function (event) {
+        const trigger = event.target.closest('.lightbox-trigger');
+        if (trigger) {
+          const src = trigger.getAttribute('data-full-src');
+          const caption = trigger.getAttribute('data-caption') || '';
+          if (src) openLightbox(src, caption);
+        }
       });
 
       if (lightboxClose) {
         lightboxClose.addEventListener('click', closeLightbox);
       }
 
-      // Close when clicking the dark backdrop outside the image dialog content
       if (lightbox) {
         lightbox.addEventListener('click', function (event) {
-          if (event.target === lightbox) {
-            closeLightbox();
-          }
+          if (event.target === lightbox) closeLightbox();
         });
       }
 
-      // Close on Escape key (also closes mobile nav if open)
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
           if (lightbox && lightbox.classList.contains('lightbox-open')) {
@@ -1166,7 +1703,7 @@
       });
 
       /* -------------------------------------------------------------------
-       * 3. Copy Email Helper (uses document.execCommand for iframe safety)
+       * 8. Copy Email Helper (document.execCommand for iframe safety)
        * ------------------------------------------------------------------- */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyEmailText = document.getElementById('copyEmailText');
