@@ -2,13 +2,13 @@
 <html lang="en-AU">
 <head>
   <!--
-    Portfolio v4.9 — clean standalone rebuild (deploy-ready candidate).
-    Rebuilt from portfolio_v4_7_visual_index.html + portfolio_v4_8_HOLD_FIX_AND_IMAGE_MAP.md.
+    Portfolio v4.9.1 — surgical content-fix candidate (standalone copy; base is attached v4.9 index.html).
+    Audited against: Jin_Hong_EYU_Master_Portfolio_V4_FLAT.pdf (Claude Master V4, 33 pages).
     Permission recorded: Jin Hong Eyu (Hong) granted permission to use his portfolio images
     for the web on 18 Dec 2026. The non-endorsement disclaimer remains visible in Recognition.
-    Image path convention: assets/images/<filename> (all 45 mapped slots active and uncommented).
-    Deployment status: preview / deploy-ready candidate only — pushing, publishing, sharing,
-    or deploying still requires Hong's separate explicit approval.
+    Image path convention: assets/images/<filename> (57 unique, active, uncommented slots — zero duplicates).
+    External link allowlist: 4 original + 4 verified Drive reels + 2 verified NSW Hansard + 1 official webcasts page.
+    Deployment status: preview only — pushing, publishing, sharing, or deploying still requires Hong's separate approval.
   -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -912,7 +912,7 @@
       color: var(--accent);
     }
 
-    /* Gallery Subgroups (inside #ewa) & Grids — zero vertical gap until >=1 image loads */
+    /* Gallery Subgroups (inside #ewa) & Grids — zero vertical gap until >=1 image visible */
     .gallery-subgroup {
       position: relative;
       margin-top: 0;
@@ -947,22 +947,26 @@
       color: var(--muted);
     }
 
+    .gallery-grid-2,
     .gallery-grid-3,
     .gallery-grid-4,
     .gallery-grid-slides,
     .gallery-grid-flowsgo,
-    .outputs-grid {
+    .outputs-grid,
+    .reel-grid {
       position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       align-items: start;
       gap: 0;
     }
+    .gallery-grid-2.has-loaded,
     .gallery-grid-3.has-loaded,
     .gallery-grid-4.has-loaded,
     .gallery-grid-slides.has-loaded,
     .gallery-grid-flowsgo.has-loaded,
-    .outputs-grid.has-loaded {
+    .outputs-grid.has-loaded,
+    .reel-grid {
       gap: 1.5rem;
     }
     .gallery-grid-flowsgo,
@@ -976,14 +980,15 @@
       margin-top: 2.5rem;
     }
     .live-delivery-wrap {
-      max-width: 40rem;
+      max-width: 100%;
     }
     .live-delivery-wrap.has-loaded.has-siblings {
       margin-top: 1.5rem;
     }
 
     .media-card,
-    .output-tile {
+    .output-tile,
+    .reel-card {
       overflow: hidden;
       border-radius: 1rem;
       border: 1px solid rgba(24, 22, 20, 0.15);
@@ -991,6 +996,41 @@
       background-color: #FCF9F4;
       background-color: var(--surface);
     }
+    .reel-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .reel-card-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem 1rem;
+      border-top: 1px solid rgba(24, 22, 20, 0.10);
+      border-top: 1px solid var(--line-10);
+      text-align: left;
+    }
+    .reel-card-body.no-media {
+      border-top: 0;
+      padding: 1.125rem 1.25rem;
+    }
+    .reel-file-label {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: #524C44;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .reel-link-row {
+      margin-top: 0.25rem;
+      padding-top: 0.625rem;
+      border-top: 1px solid rgba(24, 22, 20, 0.10);
+      border-top: 1px solid var(--line-10);
+    }
+
     .card-trigger {
       position: relative;
       display: block;
@@ -1007,7 +1047,7 @@
       background-color: var(--paper);
       padding: 0.5rem;
     }
-    /* Exact aspect boxes matched to Master V3 artwork proportions (object-contain = 0% crop) */
+    /* Exact aspect boxes matched to artwork proportions (object-contain = 0% crop) */
     .ratio-1-1 { aspect-ratio: 1 / 1; }
     .ratio-888-1255 { aspect-ratio: 888 / 1255; }
     .ratio-a4 { aspect-ratio: 210 / 297; }
@@ -1024,6 +1064,7 @@
     }
     .media-card:hover .img-contain,
     .output-tile:hover .img-contain,
+    .reel-card:hover .img-contain,
     .proof-photo-card:hover .img-contain {
       transform: scale(1.015);
     }
@@ -1062,7 +1103,7 @@
       color: var(--muted);
     }
 
-    /* Outputs Filter Bar & Marketing Technology Workflow (Master V3 p. 23) */
+    /* Outputs Filter Bar & Marketing Technology Workflow (Master V4 p. 24) */
     .outputs-header {
       display: flex;
       flex-direction: column;
@@ -1099,6 +1140,13 @@
       border-color: var(--ink);
       color: #FCF9F4;
       color: var(--surface);
+    }
+
+    .outputs-reels-block {
+      margin-top: 3rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(24, 22, 20, 0.15);
+      border-top: 1px solid var(--line-15);
     }
 
     .tools-card {
@@ -1287,7 +1335,7 @@
     .hansard-list {
       margin-top: 0.625rem;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.625rem;
       font-size: 0.875rem;
       color: #524C44;
       color: var(--muted);
@@ -1296,6 +1344,16 @@
       color: #181614;
       color: var(--ink);
       font-weight: 500;
+    }
+    .hansard-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 1.5rem;
+      margin-top: 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid rgba(24, 22, 20, 0.10);
+      border-top: 1px solid var(--line-10);
     }
 
     .posts-wrap {
@@ -1366,7 +1424,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.375rem;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 500;
       color: #B94119;
       color: var(--accent);
@@ -1876,11 +1934,13 @@
       .summary-dl {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .gallery-grid-2,
       .gallery-grid-3,
       .gallery-grid-4,
       .gallery-grid-slides,
       .gallery-grid-flowsgo,
       .outputs-grid,
+      .reel-grid,
       .tools-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -2029,7 +2089,8 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .gallery-grid-4,
-      .gallery-grid-slides {
+      .gallery-grid-slides,
+      .reel-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .outputs-header {
@@ -2040,7 +2101,8 @@
       .tools-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
-      .proof-grid-2 {
+      .proof-grid-2,
+      .proof-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .proof-grid-3 {
@@ -2212,10 +2274,10 @@
 
             <div class="cover-details">
               <p class="cover-lead">
-                Marketing, design and event experience&mdash;turning briefs into clear event visuals, branded social graphics, live presentation decks, and short-form videos, backed by Meta Ads performance review and Excel, SharePoint, Google Drive, and PDF workflows.
+                I turn campaign briefs into clear, engaging content&mdash;community event visuals, travel branding, live presentation decks, short-form videos, and bilingual customer communication, backed by Meta Ads performance review and Excel, SharePoint, Google Drive, and PDF workflows.
               </p>
 
-              <!-- Primary Actions L->R: Primary -> Secondary -> Tertiary (zero degree/result claims on cover) -->
+              <!-- Primary Actions L->R: Primary -> Secondary -> Tertiary (zero recognition/degree/result claims on cover) -->
               <div class="cta-row">
                 <a href="#ewa" class="btn btn-primary">
                   <span>View selected work</span>
@@ -2239,8 +2301,8 @@
             </div>
           </div>
 
-          <!-- Slot 01 (Cover): real solo portrait extracted from Master V3 PDF p. 1 -->
-          <figure id="coverPortraitFigure" class="">
+          <!-- Slot 01 (Cover): real solo portrait (Claude Master V4 pp. 1–2 / V3 p. 1) -->
+          <figure id="coverPortraitFigure">
             <div class="portrait-frame">
               <div class="portrait-box">
                 <img
@@ -2276,8 +2338,8 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 02 ENABLE WOMEN AFRICA (EWA) — 16 ACTIVE IMAGE SLOTS                  -->
-    <!-- Master V3 evidence: pp. 5-7, 16-18, 30 (NO Parliament photos here)    -->
+    <!-- 02 ENABLE WOMEN AFRICA (EWA) — 18 ACTIVE IMAGE SLOTS                  -->
+    <!-- Claude Master V4 evidence: pp. 5-8, 17-19, 32 (NO Parliament photos)  -->
     <!-- ===================================================================== -->
     <section id="ewa" data-gallery-section="ewa" aria-labelledby="heading-ewa" class="section-band bg-surface-soft">
       <div class="container section-pad">
@@ -2294,7 +2356,7 @@
 
           <div class="split-col-6">
             <p class="section-lead">
-              Marketing Intern producing audience posters, speaker and sponsor promotions, a 33-slide live PowerPoint presentation, ticket-release videos from supplied EWA footage, countdowns, and workshop and seasonal shop graphics.
+              Marketing Intern producing audience posters, speaker and sponsor promotions, a 33-slide live PowerPoint presentation, four short-form ticket-release videos from supplied EWA footage, countdowns, and workshop and seasonal shop graphics.
             </p>
             <div class="chip-row">
               <span class="chip chip-paper">Internship: Apr 2026–Present</span>
@@ -2318,7 +2380,7 @@
           </div>
           <div>
             <dt class="mono-label">Deliverables</dt>
-            <dd class="summary-dd">3 audience posters, LinkedIn speaker promo, 3 sponsor graphics, 33-slide live deck, 4 ticket-release videos, countdowns, Hair Festival flyers, workshop flyers, and Christmas Shop artwork</dd>
+            <dd class="summary-dd">3 audience posters, LinkedIn speaker promo, 3 sponsor graphics, 33-slide live deck, 4 ticket-release videos, countdowns, 3 Hair Festival flyers, 2 workshop flyers, and 3 Christmas Shop colourways</dd>
           </div>
         </dl>
 
@@ -2327,18 +2389,18 @@
           <span class="strip-sep" aria-hidden="true">/</span>
           <span>Prof. Wendy Greene &amp; 3 Sponsor Graphics</span>
           <span class="strip-sep" aria-hidden="true">/</span>
-          <span>33-Slide Live Deck (8 Key Slides)</span>
+          <span>33-Slide Live Deck (9 Key Slides)</span>
           <span class="strip-sep" aria-hidden="true">/</span>
-          <span>Live Presentation Photo</span>
+          <span>Event-Day Delivery Photos</span>
         </div>
 
-        <!-- Subgroup A: Audience Posters (p. 5) + LinkedIn Speaker Promo (p. 6) — ewa-01..04 -->
-        <div class="gallery-subgroup">
-          <div class="subgroup-head hidden">
+        <!-- Subgroup A: Audience Posters (V4 p. 6) + LinkedIn Speaker Promo (V4 p. 7) — ewa-01..04 -->
+        <div class="gallery-subgroup has-loaded">
+          <div class="subgroup-head">
             <h3 class="subgroup-title">Audience-focused marketing posters &amp; LinkedIn promotion</h3>
             <span class="subgroup-meta">Canva &middot; 4 graphics</span>
           </div>
-          <div class="gallery-grid gallery-grid-4">
+          <div class="gallery-grid gallery-grid-4 has-loaded">
             <figure class="media-card">
               <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-01.jpg" data-caption="Audience poster 01" aria-label="Enlarge: Audience poster 01">
                 <div class="ratio-box ratio-888-1255">
@@ -2382,14 +2444,14 @@
             </figure>
 
             <figure class="media-card">
-              <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-04.jpg" data-caption="Professor Wendy Greene LinkedIn creative" aria-label="Enlarge: Professor Wendy Greene LinkedIn creative">
+              <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-04.jpg" data-caption="Professor Wendy Greene · LinkedIn creative" aria-label="Enlarge: Professor Wendy Greene · LinkedIn creative">
                 <div class="ratio-box ratio-1-1">
                   <img src="assets/images/ewa-04.jpg" alt="Square LinkedIn speaker promotion graphic for Professor Wendy Greene, Founder of FreeTheHair Movement and Architect of the CROWN Act" width="1080" height="1080" loading="lazy" decoding="async" class="img-contain" />
                 </div>
               </button>
               <figcaption class="card-caption">
                 <div class="card-caption-top">
-                  <span class="card-caption-title">Professor Wendy Greene LinkedIn creative</span>
+                  <span class="card-caption-title">Professor Wendy Greene &middot; LinkedIn creative</span>
                   <span class="card-caption-tag">Canva</span>
                 </div>
               </figcaption>
@@ -2397,13 +2459,13 @@
           </div>
         </div>
 
-        <!-- Subgroup B: Single-brand Sponsor Promotions (p. 7) — ewa-05..07 -->
-        <div class="gallery-subgroup">
-          <div class="subgroup-head hidden">
+        <!-- Subgroup B: Single-brand Sponsor Promotions (V4 p. 8) — ewa-05..07 -->
+        <div class="gallery-subgroup has-loaded">
+          <div class="subgroup-head">
             <h3 class="subgroup-title">Sponsor promotions: Clever Curl and Amor Curls</h3>
             <span class="subgroup-meta">ChatGPT &middot; Gemini &middot; Canva &middot; 3 graphics</span>
           </div>
-          <div class="gallery-grid gallery-grid-3">
+          <div class="gallery-grid gallery-grid-3 has-loaded">
             <figure class="media-card">
               <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-05.jpg" data-caption="Clever Curl" aria-label="Enlarge: Clever Curl">
                 <div class="ratio-box ratio-4-5">
@@ -2451,13 +2513,13 @@
           </div>
         </div>
 
-        <!-- Subgroup C: 33-slide Live Event Presentation (pp. 16-17) + On-site Delivery Photo (p. 18) — ewa-08..16 -->
-        <div class="gallery-subgroup">
-          <div class="subgroup-head hidden">
+        <!-- Subgroup C: 33-slide Live Event Presentation (V4 pp. 17-18) + On-site Delivery Photos (V4 p. 19) -->
+        <div class="gallery-subgroup has-loaded">
+          <div class="subgroup-head">
             <h3 class="subgroup-title">Live event presentation (33 slides) &amp; on-site delivery</h3>
-            <span class="subgroup-meta">ChatGPT &middot; PowerPoint &middot; Adobe Express &middot; 9 images</span>
+            <span class="subgroup-meta">ChatGPT &middot; PowerPoint &middot; Adobe Express &middot; 9 slides + 2 event-day photos</span>
           </div>
-          <div class="gallery-grid gallery-grid-slides">
+          <div class="gallery-grid gallery-grid-slides has-loaded">
             <figure class="media-card">
               <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-08.jpg" data-caption="Opening" aria-label="Enlarge: Opening">
                 <div class="ratio-box ratio-16-9">
@@ -2563,6 +2625,21 @@
               </figcaption>
             </figure>
 
+            <figure class="media-card" aria-hidden="true">
+              <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-deck-intern-intro.jpg" data-caption="Intern introduction" aria-label="Enlarge: Intern introduction">
+                <div class="ratio-box ratio-16-9">
+                  <img src="assets/images/ewa-deck-intern-intro.jpg" alt="Meet the Student slide introducing Jin Hong Eyu from the Hair Freedom EXPO 2026 live presentation" width="1600" height="900" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <figcaption class="card-caption">
+                <div class="card-caption-top">
+                  <span class="card-caption-title">Intern introduction</span>
+                  <span class="card-caption-tag">PowerPoint</span>
+                </div>
+                <span class="card-caption-sub">Meet the Student slide</span>
+              </figcaption>
+            </figure>
+
             <figure class="media-card">
               <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-15.jpg" data-caption="Closing slide" aria-label="Enlarge: Closing slide">
                 <div class="ratio-box ratio-16-9">
@@ -2579,7 +2656,8 @@
             </figure>
           </div>
 
-          <div class="live-delivery-wrap gallery-grid">
+          <!-- Event-day delivery photos (V4 p. 19: BOTH Presentation displayed live + Event-day team) -->
+          <div class="live-delivery-wrap gallery-grid gallery-grid-2 has-loaded has-siblings">
             <figure class="media-card">
               <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/ewa-16.jpg" data-caption="Presentation displayed live" aria-label="Enlarge: Presentation displayed live">
                 <div class="ratio-box ratio-4-3">
@@ -2594,13 +2672,28 @@
                 <span class="card-caption-sub">Novotel Sydney Parramatta, 20 Sep 2026</span>
               </figcaption>
             </figure>
+
+            <figure class="media-card" aria-hidden="true">
+              <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-17.jpg" data-caption="Event-day team" aria-label="Enlarge: Event-day team">
+                <div class="ratio-box ratio-4-3">
+                  <img src="assets/images/ewa-17.jpg" alt="Enable Women Africa student team Samuel Agyemang, Kavini Hansika, and Jin Hong Eyu with The Hon. Mark Buttigieg MLC at Hair Freedom EXPO 2026" width="1200" height="1600" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <figcaption class="card-caption">
+                <div class="card-caption-top">
+                  <span class="card-caption-title">Event-day team</span>
+                  <span class="card-caption-tag">WhatsApp &middot; Instagram</span>
+                </div>
+                <span class="card-caption-sub">Novotel Sydney Parramatta, 20 Sep 2026</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 03 FLOWSGO — SOLE CAMPAIGN SECTION (4 ACTIVE IMAGE SLOTS — PDF p. 4)  -->
+    <!-- 03 FLOWSGO — SOLE CAMPAIGN SECTION (4 ACTIVE IMAGE SLOTS — V4 p. 4)   -->
     <!-- ===================================================================== -->
     <section id="flowsgo" data-gallery-section="flowsgo" aria-labelledby="heading-flowsgo" class="section-band bg-paper">
       <div class="container section-pad">
@@ -2630,16 +2723,16 @@
 
         <dl class="summary-dl">
           <div>
-            <dt class="mono-label">Purpose</dt>
+            <dt class="mono-label">Brief</dt>
             <dd class="summary-dd">Communicate travel services with a consistent brand.</dd>
           </div>
           <div>
-            <dt class="mono-label">My work</dt>
+            <dt class="mono-label">My contribution</dt>
             <dd class="summary-dd">Designed two Facebook covers and two posts using consistent colours and imagery; supported customer consultation and Meta Ads performance review.</dd>
           </div>
           <div>
-            <dt class="mono-label">Tools</dt>
-            <dd class="summary-dd">Canva for design. Wanderlog, Excel, SharePoint and Meta Ads review for wider work.</dd>
+            <dt class="mono-label">Output</dt>
+            <dd class="summary-dd">2 Facebook covers + 2 posts, one consistent look. Tools: Canva for design; Wanderlog, Excel, SharePoint and Meta Ads review for wider work.</dd>
           </div>
         </dl>
 
@@ -2653,7 +2746,7 @@
           <span>Alternative creative</span>
         </div>
 
-        <div class="gallery-grid gallery-grid-flowsgo">
+        <div class="gallery-grid gallery-grid-flowsgo has-loaded">
           <figure class="media-card col-span-full">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/flowsgo-01.jpg" data-caption="Facebook cover: tailored itineraries" aria-label="Enlarge: Facebook cover: tailored itineraries">
               <div class="ratio-box ratio-851-315">
@@ -2716,8 +2809,8 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 04 DESIGN & SOCIAL OUTPUTS — 21 ACTIVE SLOTS + MARTECH WORKFLOW       -->
-    <!-- Master V3 evidence: pp. 2, 8-13, 15, 19-23                            -->
+    <!-- 04 DESIGN, VIDEO & EVENT OUTPUTS — 26 TILES + 4 REEL CARDS (30 SLOTS) -->
+    <!-- Claude Master V4 evidence: pp. 2, 9-16, 20-24                         -->
     <!-- Global Pathways had NO campaign and is never labelled one.            -->
     <!-- ===================================================================== -->
     <section id="outputs" aria-labelledby="heading-outputs" class="section-band bg-surface-soft">
@@ -2732,7 +2825,7 @@
             <h2 id="heading-outputs" class="section-h2">Design, Video &amp; Event Outputs</h2>
           </div>
 
-          <div id="outputsFilterBar" class="filter-bar hidden" role="group" aria-label="Filter outputs by format">
+          <div id="outputsFilterBar" class="filter-bar" role="group" aria-label="Filter outputs by format">
             <button type="button" data-filter="all" aria-pressed="true" class="filter-chip">All</button>
             <button type="button" data-filter="posters" aria-pressed="false" class="filter-chip">Posters</button>
             <button type="button" data-filter="social" aria-pressed="false" class="filter-chip">Social</button>
@@ -2741,21 +2834,22 @@
           </div>
         </div>
 
-        <div id="outputsEmptyStrip" class="empty-strip">
+        <div id="outputsEmptyStrip" class="empty-strip hidden">
           <span>Hair Festival Flyers &amp; Booth</span>
           <span class="strip-sep" aria-hidden="true">/</span>
-          <span>Ticket Launch &amp; Video 04 Frame</span>
+          <span>Ticket Launch &amp; 3-Day Reel Covers</span>
           <span class="strip-sep" aria-hidden="true">/</span>
           <span>ENOUGH Giveaway &amp; Countdowns</span>
           <span class="strip-sep" aria-hidden="true">/</span>
           <span>Christmas Shop, EXPO 2027 &amp; Workshops</span>
         </div>
 
-        <div id="outputsGrid" class="outputs-grid">
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+        <div id="outputsGrid" class="outputs-grid has-loaded">
+          <!-- Hair Festival Flyers (V4 p. 9: complete Flyer 01, Flyer 02, Flyer 03 sequence) -->
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-01.jpg" data-caption="Flyer 01" aria-label="Enlarge: Flyer 01">
               <div class="ratio-box ratio-4-5">
-                <img src="assets/images/outputs-01.jpg" alt="Hair Festival exhibition flyer 01 showing ENOUGH book cover and Gloria Tabi in pink blazer with EWA logo" width="960" height="1200" loading="lazy" decoding="async" class="img-contain" />
+                <img src="assets/images/outputs-01.jpg" alt="Hair Festival exhibition flyer 01 showing ENOUGH book cover and Gloria Tabi in pink blazer with EWA logo beside Hair Festival heading" width="960" height="1200" loading="lazy" decoding="async" class="img-contain" />
               </div>
             </button>
             <figcaption class="card-caption">
@@ -2768,6 +2862,21 @@
           </figure>
 
           <figure class="output-tile" data-category="posters" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/outputs-flyer-02.jpg" data-caption="Flyer 02" aria-label="Enlarge: Flyer 02">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/outputs-flyer-02.jpg" alt="Hair Festival exhibition flyer 02 showing ENOUGH book cover and Gloria Tabi in pink blazer with EWA logo at lower left" width="960" height="1200" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">Flyer 02</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini</span>
+              </div>
+              <span class="card-caption-sub">Hair Festival exhibition flyer</span>
+            </figcaption>
+          </figure>
+
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-02.jpg" data-caption="Flyer 03" aria-label="Enlarge: Flyer 03">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-02.jpg" alt="Hair Festival exhibition flyer 03 showing ENOUGH book cover and Gloria Tabi in green dress walking beside a colleague" width="960" height="1200" loading="lazy" decoding="async" class="img-contain" />
@@ -2782,7 +2891,8 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="events" aria-hidden="true">
+          <!-- Hair Festival Booth (V4 p. 10) -->
+          <figure class="output-tile" data-category="events">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-03.jpg" data-caption="EWA exhibition booth" aria-label="Enlarge: EWA exhibition booth">
               <div class="ratio-box ratio-4-3">
                 <img src="assets/images/outputs-03.jpg" alt="Enable Women Africa exhibition booth floor at Hair Festival on 29 June 2026 displaying ENOUGH books and flyers" width="1200" height="900" loading="lazy" decoding="async" class="img-contain" />
@@ -2797,10 +2907,11 @@
             </figcaption>
           </figure>
 
+          <!-- Ticket Launch Story + 2 A4 Flyers (V4 p. 11 — unambiguous filenames preventing live outputs-04/05/06 mismatch) -->
           <figure class="output-tile" data-category="social" aria-hidden="true">
-            <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-04.jpg" data-caption="Instagram Story" aria-label="Enlarge: Instagram Story">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-ticket-launch-instagram-story.jpg" data-caption="Instagram Story" aria-label="Enlarge: Instagram Story">
               <div class="ratio-box ratio-4-5">
-                <img src="assets/images/outputs-04.jpg" alt="Vertical Hair Freedom EXPO 2026 ticket launch Instagram Story reading The Wait Is Over with woman in red blazer" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                <img src="assets/images/ewa-ticket-launch-instagram-story.jpg" alt="Vertical Hair Freedom EXPO 2026 ticket launch Instagram Story reading The Wait Is Over with woman in red blazer and QR code" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
               </div>
             </button>
             <figcaption class="card-caption">
@@ -2813,9 +2924,9 @@
           </figure>
 
           <figure class="output-tile" data-category="posters" aria-hidden="true">
-            <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-05.jpg" data-caption="A4 flyer" aria-label="Enlarge: A4 flyer">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-ticket-launch-a4-flyer.jpg" data-caption="A4 flyer" aria-label="Enlarge: A4 flyer">
               <div class="ratio-box ratio-a4">
-                <img src="assets/images/outputs-05.jpg" alt="Hair Freedom EXPO 2026 pre-venue A4 ticket launch flyer reading Get Your Tickets Now and Venue details coming soon" width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
+                <img src="assets/images/ewa-ticket-launch-a4-flyer.jpg" alt="Hair Freedom EXPO 2026 pre-venue A4 ticket launch flyer with woman in black top reading Get Your Tickets Now and Venue details coming soon" width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
               </div>
             </button>
             <figcaption class="card-caption">
@@ -2828,9 +2939,9 @@
           </figure>
 
           <figure class="output-tile" data-category="posters" aria-hidden="true">
-            <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-06.jpg" data-caption="Alternative flyer" aria-label="Enlarge: Alternative flyer">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-ticket-launch-alt-flyer.jpg" data-caption="Alternative flyer" aria-label="Enlarge: Alternative flyer">
               <div class="ratio-box ratio-a4">
-                <img src="assets/images/outputs-06.jpg" alt="Alternate Hair Freedom EXPO 2026 pre-venue A4 flyer featuring portrait in champagne top and Buy Tickets Now CTA" width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
+                <img src="assets/images/ewa-ticket-launch-alt-flyer.jpg" alt="Alternate Hair Freedom EXPO 2026 pre-venue A4 flyer featuring portrait in champagne top and Buy Tickets Now CTA" width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
               </div>
             </button>
             <figcaption class="card-caption">
@@ -2842,25 +2953,11 @@
             </figcaption>
           </figure>
 
+          <!-- Ticket Release Reel Cover Countdown Sequence (V4 p. 13: ALL 3 — 3 days, 2 days, 1 day) -->
           <figure class="output-tile" data-category="video" aria-hidden="true">
-            <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-07.jpg" data-caption="Actual frame from video 04" aria-label="Enlarge: Actual frame from video 04">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-countdown-3-days.jpg" data-caption="3 days" aria-label="Enlarge: 3 days">
               <div class="ratio-box ratio-4-5">
-                <img src="assets/images/outputs-07.jpg" alt="Vertical interview frame from Hair Freedom EXPO ticket release video 04 edited from supplied EWA footage" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
-              </div>
-            </button>
-            <figcaption class="card-caption">
-              <div class="card-caption-top">
-                <span class="card-caption-title">Actual frame from video 04</span>
-                <span class="card-caption-tag">Canva Pro &middot; CapCut</span>
-              </div>
-              <span class="card-caption-sub">Supplied EWA footage &middot; 4-video series</span>
-            </figcaption>
-          </figure>
-
-          <figure class="output-tile" data-category="video" aria-hidden="true">
-            <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-08.jpg" data-caption="3 days" aria-label="Enlarge: 3 days">
-              <div class="ratio-box ratio-4-5">
-                <img src="assets/images/outputs-08.jpg" alt="Vertical Reel cover reading 3 Days Before Ticket Release for Hair Freedom EXPO 2026" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                <img src="assets/images/ewa-countdown-3-days.jpg" alt="Vertical Reel cover reading 3 Days Before Ticket Release for Hair Freedom EXPO 2026" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
               </div>
             </button>
             <figcaption class="card-caption">
@@ -2868,11 +2965,42 @@
                 <span class="card-caption-title">3 days</span>
                 <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini</span>
               </div>
-              <span class="card-caption-sub">Reel cover &middot; 3-day countdown sequence</span>
+              <span class="card-caption-sub">Reel cover &middot; ticket release countdown</span>
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="video" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-countdown-2-days.jpg" data-caption="2 days" aria-label="Enlarge: 2 days">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/ewa-countdown-2-days.jpg" alt="Vertical Reel cover reading 2 Days Before Ticket Release for Hair Freedom EXPO 2026" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">2 days</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini</span>
+              </div>
+              <span class="card-caption-sub">Reel cover &middot; ticket release countdown</span>
+            </figcaption>
+          </figure>
+
+          <figure class="output-tile" data-category="video" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-countdown-1-day.jpg" data-caption="1 day" aria-label="Enlarge: 1 day">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/ewa-countdown-1-day.jpg" alt="Vertical Reel cover reading 1 Day Before Ticket Release for Hair Freedom EXPO 2026" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">1 day</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini</span>
+              </div>
+              <span class="card-caption-sub">Reel cover &middot; ticket release countdown</span>
+            </figcaption>
+          </figure>
+
+          <!-- ENOUGH Giveaway Creative (V4 p. 14) + Published Instagram Post (V4 p. 15) -->
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-09.jpg" data-caption="Announcement" aria-label="Enlarge: Announcement">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-09.jpg" alt="ENOUGH book giveaway announcement graphic with Like, Comment, Tag a friend, Repost icons" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2881,13 +3009,13 @@
             <figcaption class="card-caption">
               <div class="card-caption-top">
                 <span class="card-caption-title">Announcement</span>
-                <span class="card-caption-tag">Canva &middot; Adobe Express</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini &middot; Adobe Express</span>
               </div>
-              <span class="card-caption-sub">ENOUGH giveaway &middot; published by Gloria</span>
+              <span class="card-caption-sub">ENOUGH giveaway &middot; prepared by Jin</span>
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-10.jpg" data-caption="Entry instructions" aria-label="Enlarge: Entry instructions">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-10.jpg" alt="ENOUGH book giveaway instruction slide listing five entry steps and Friday 31 July winner date" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2896,13 +3024,13 @@
             <figcaption class="card-caption">
               <div class="card-caption-top">
                 <span class="card-caption-title">Entry instructions</span>
-                <span class="card-caption-tag">Canva &middot; Adobe Express</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini &middot; Adobe Express</span>
               </div>
-              <span class="card-caption-sub">ChatGPT &middot; Gemini</span>
+              <span class="card-caption-sub">ENOUGH giveaway instructions</span>
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-11.jpg" data-caption="Alternative concept" aria-label="Enlarge: Alternative concept">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-11.jpg" alt="Alternate ENOUGH giveaway graphic offering signed copies of Gloria Tabi's book" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2911,13 +3039,29 @@
             <figcaption class="card-caption">
               <div class="card-caption-top">
                 <span class="card-caption-title">Alternative concept</span>
-                <span class="card-caption-tag">Canva &middot; Adobe Express</span>
+                <span class="card-caption-tag">Canva &middot; ChatGPT &middot; Gemini &middot; Adobe Express</span>
               </div>
               <span class="card-caption-sub">Signed copies of ENOUGH</span>
             </figcaption>
           </figure>
 
           <figure class="output-tile" data-category="social" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-enough-giveaway-published-ig.jpg" data-caption="Published Instagram post" aria-label="Enlarge: Published Instagram post">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/ewa-enough-giveaway-published-ig.jpg" alt="Published Instagram post of the ENOUGH book giveaway artwork and caption posted by Gloria Tabi" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">Published Instagram post</span>
+                <span class="card-caption-tag">Instagram &middot; ChatGPT &middot; Claude</span>
+              </div>
+              <span class="card-caption-sub">ENOUGH giveaway &middot; published by Gloria Tabi</span>
+            </figcaption>
+          </figure>
+
+          <!-- Countdown to Hair Freedom EXPO (V4 p. 16: One month -> Three weeks -> Two weeks -> One week) -->
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-12.jpg" data-caption="One month" aria-label="Enlarge: One month">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-12.jpg" alt="Hair Freedom EXPO 2026 countdown graphic reading 1 Month To Go over a large community group photo" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2932,7 +3076,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-13.jpg" data-caption="Three weeks" aria-label="Enlarge: Three weeks">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-13.jpg" alt="Hair Freedom EXPO 2026 countdown graphic reading 3 Weeks To Go featuring three smiling community members" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2947,7 +3091,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-14.jpg" data-caption="Two weeks" aria-label="Enlarge: Two weeks">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-14.jpg" alt="Hair Freedom EXPO 2026 countdown graphic reading 2 Weeks To Go featuring two smiling attendees" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2962,7 +3106,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="social" aria-hidden="true">
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-15.jpg" data-caption="One week" aria-label="Enlarge: One week">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-15.jpg" alt="Hair Freedom EXPO 2026 countdown graphic reading 1 Week To Go featuring three women standing together" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2977,7 +3121,38 @@
             </figcaption>
           </figure>
 
+          <!-- Christmas Shop Promotional Design (V4 p. 20 — EXACT ORDER: Red, Gold, Green) -->
           <figure class="output-tile" data-category="social" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-christmas-red.jpg" data-caption="Red colourway" aria-label="Enlarge: Red colourway">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/ewa-christmas-red.jpg" alt="Red festive EWA Christmas Shop graphic reading Gift Hair Freedom showing ENOUGH book, signature tees, and earrings" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">Red colourway</span>
+                <span class="card-caption-tag">ChatGPT Plus &middot; Canva Pro</span>
+              </div>
+              <span class="card-caption-sub">Christmas Shop promotional design</span>
+            </figcaption>
+          </figure>
+
+          <figure class="output-tile" data-category="social" aria-hidden="true">
+            <button type="button" class="lightbox-trigger card-trigger" tabindex="-1" data-full-src="assets/images/ewa-christmas-gold.jpg" data-caption="Gold colourway" aria-label="Enlarge: Gold colourway">
+              <div class="ratio-box ratio-4-5">
+                <img src="assets/images/ewa-christmas-gold.jpg" alt="Gold festive EWA Christmas Shop graphic reading Gift Hair Freedom showing ENOUGH book, signature tees, and earrings" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
+              </div>
+            </button>
+            <figcaption class="card-caption">
+              <div class="card-caption-top">
+                <span class="card-caption-title">Gold colourway</span>
+                <span class="card-caption-tag">ChatGPT Plus &middot; Canva Pro</span>
+              </div>
+              <span class="card-caption-sub">Christmas Shop promotional design</span>
+            </figcaption>
+          </figure>
+
+          <figure class="output-tile" data-category="social">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-16.jpg" data-caption="Green colourway" aria-label="Enlarge: Green colourway">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-16.jpg" alt="Green festive EWA Christmas Shop graphic reading Gift Hair Freedom showing ENOUGH book, signature tees, and earrings" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -2992,7 +3167,8 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+          <!-- Hair Freedom EXPO 2027 Announcements (V4 p. 21) -->
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-17.jpg" data-caption="Concept 01" aria-label="Enlarge: Concept 01">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-17.jpg" alt="Hair Freedom EXPO 2027 announcement concept 01 with three attendees before EWA backdrop and EWA-supplied expected figures" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -3007,7 +3183,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-18.jpg" data-caption="Concept 02" aria-label="Enlarge: Concept 02">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-18.jpg" alt="Hair Freedom EXPO 2027 announcement concept 02 with smiling group photo and EWA-supplied expected figures" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -3022,7 +3198,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-19.jpg" data-caption="Concept 03" aria-label="Enlarge: Concept 03">
               <div class="ratio-box ratio-4-5">
                 <img src="assets/images/outputs-19.jpg" alt="Hair Freedom EXPO 2027 early-bird pass announcement concept 03 with EWA-supplied expected figures" width="1080" height="1350" loading="lazy" decoding="async" class="img-contain" />
@@ -3037,7 +3213,8 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+          <!-- Community Workshops (V4 pp. 22–23) -->
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-20.jpg" data-caption="Internalised Racism Workshop" aria-label="Enlarge: Internalised Racism Workshop">
               <div class="ratio-box ratio-a4">
                 <img src="assets/images/outputs-20.jpg" alt="Free Internalised Racism Workshop flyer listing three Thursday nights 5, 12 and 19 November delivered by Gloria Tabi" width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
@@ -3052,7 +3229,7 @@
             </figcaption>
           </figure>
 
-          <figure class="output-tile" data-category="posters" aria-hidden="true">
+          <figure class="output-tile" data-category="posters">
             <button type="button" class="lightbox-trigger card-trigger" data-full-src="assets/images/outputs-21.jpg" data-caption="The Green Elephant workshop" aria-label="Enlarge: The Green Elephant workshop">
               <div class="ratio-box ratio-a4">
                 <img src="assets/images/outputs-21.jpg" alt="The Green Elephant and Enable Women Africa flyer reading My Hair Is Different, So Is Yours! — See. Empower. Change." width="1080" height="1527" loading="lazy" decoding="async" class="img-contain" />
@@ -3068,7 +3245,136 @@
           </figure>
         </div>
 
-        <!-- Marketing Technology Workflow (EXACT Master V3 p. 23 tools) -->
+        <!-- 4 Ticket-Release Short-Form Video Reel Cards (V4 p. 12 — Google Drive MP4 links, graceful missing cover frames) -->
+        <div id="outputsReelsBlock" class="outputs-reels-block" data-category="video">
+          <div class="subgroup-head">
+            <h3 class="subgroup-title">Four short-form videos for ticket release</h3>
+            <span class="subgroup-meta">Supplied EWA footage &middot; ChatGPT &middot; Gemini &middot; Canva AI &middot; Canva Pro &middot; CapCut</span>
+          </div>
+          <div class="reel-grid">
+            <article class="reel-card">
+              <button type="button" class="lightbox-trigger card-trigger reel-media-btn" tabindex="-1" aria-hidden="true" data-full-src="assets/images/ewa-ticket-release-video-01-cover.jpg" data-caption="Video 01 — Ticket release Reel" aria-label="Enlarge: Video 01 cover frame">
+                <div class="ratio-box ratio-4-5">
+                  <img src="assets/images/ewa-ticket-release-video-01-cover.jpg" alt="Cover frame from EWA Hair Freedom EXPO ticket release video 01 edited from supplied footage" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <div class="reel-card-body no-media">
+                <div>
+                  <div class="card-caption-top">
+                    <span class="card-caption-title">Video 01</span>
+                    <span class="card-caption-tag">Canva Pro &middot; CapCut</span>
+                  </div>
+                  <p class="reel-file-label">2026_EWA Expo Ticket Release Video Design_1.mp4</p>
+                </div>
+                <div class="reel-link-row">
+                  <a
+                    href="https://drive.google.com/file/d/1RJceET7pkUYAW3xZY7cgbL0snBwGrEj9/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-link"
+                  >
+                    <span>Watch Video 01</span>
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="reel-card">
+              <button type="button" class="lightbox-trigger card-trigger reel-media-btn" tabindex="-1" aria-hidden="true" data-full-src="assets/images/ewa-ticket-release-video-02-cover.jpg" data-caption="Video 02 — Ticket release Reel" aria-label="Enlarge: Video 02 cover frame">
+                <div class="ratio-box ratio-4-5">
+                  <img src="assets/images/ewa-ticket-release-video-02-cover.jpg" alt="Cover frame from EWA Hair Freedom EXPO ticket release video 02 edited from supplied footage" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <div class="reel-card-body no-media">
+                <div>
+                  <div class="card-caption-top">
+                    <span class="card-caption-title">Video 02</span>
+                    <span class="card-caption-tag">Canva Pro &middot; CapCut</span>
+                  </div>
+                  <p class="reel-file-label">2026_EWA Expo Ticket Release Video Design_2.mp4</p>
+                </div>
+                <div class="reel-link-row">
+                  <a
+                    href="https://drive.google.com/file/d/1jUmEpZkncOiPsBwBzfNtk_1V2CEqDGj_/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-link"
+                  >
+                    <span>Watch Video 02</span>
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="reel-card">
+              <button type="button" class="lightbox-trigger card-trigger reel-media-btn" tabindex="-1" aria-hidden="true" data-full-src="assets/images/ewa-ticket-release-video-03-cover.jpg" data-caption="Video 03 — Ticket release Reel" aria-label="Enlarge: Video 03 cover frame">
+                <div class="ratio-box ratio-4-5">
+                  <img src="assets/images/ewa-ticket-release-video-03-cover.jpg" alt="Cover frame from EWA Hair Freedom EXPO ticket release video 03 edited from supplied footage" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <div class="reel-card-body no-media">
+                <div>
+                  <div class="card-caption-top">
+                    <span class="card-caption-title">Video 03</span>
+                    <span class="card-caption-tag">Canva Pro &middot; CapCut</span>
+                  </div>
+                  <p class="reel-file-label">2026_EWA Expo Ticket Release Video Design_3.mp4</p>
+                </div>
+                <div class="reel-link-row">
+                  <a
+                    href="https://drive.google.com/file/d/17KRb6hKLjlmIOcm5X0e87H-oarbWMf8r/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-link"
+                  >
+                    <span>Watch Video 03</span>
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="reel-card">
+              <button type="button" class="lightbox-trigger card-trigger reel-media-btn" tabindex="-1" aria-hidden="true" data-full-src="assets/images/ewa-ticket-release-video-04-frame.jpg" data-caption="Actual frame from video 04" aria-label="Enlarge: Actual frame from video 04">
+                <div class="ratio-box ratio-4-5">
+                  <img src="assets/images/ewa-ticket-release-video-04-frame.jpg" alt="Outdoor interview frame from EWA Hair Freedom EXPO ticket release video 04 reading This isn't just another hair event" width="1080" height="1920" loading="lazy" decoding="async" class="img-contain" />
+                </div>
+              </button>
+              <div class="reel-card-body no-media">
+                <div>
+                  <div class="card-caption-top">
+                    <span class="card-caption-title">Video 04 (Finale)</span>
+                    <span class="card-caption-tag">Canva Pro &middot; CapCut</span>
+                  </div>
+                  <p class="reel-file-label">2026_EWA Expo Ticket Release Video Design_4[Finale].mp4</p>
+                </div>
+                <div class="reel-link-row">
+                  <a
+                    href="https://drive.google.com/file/d/1sW3A6H0eOtOA1PUXDIWfyv2OQHDll690/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-link"
+                  >
+                    <span>Watch Video 04 (Finale)</span>
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Marketing Technology Workflow (EXACT Claude Master V4 p. 24 tools) -->
         <div class="tools-card">
           <div class="tools-head">
             <p class="mono-label">Marketing technology workflow</p>
@@ -3105,8 +3411,8 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 05 RECOGNITION — 3 ACTIVE IMAGE SLOTS (BEFORE ACADEMIC SECTION)       -->
-    <!-- Master V3 evidence: pp. 3, 24-28                                      -->
+    <!-- 05 RECOGNITION — 4 ACTIVE IMAGE SLOTS (BEFORE ACADEMIC SECTION)       -->
+    <!-- Claude Master V4 evidence: pp. 25-30                                  -->
     <!-- ===================================================================== -->
     <section id="recognition" aria-labelledby="heading-recognition" class="section-band bg-paper">
       <div class="container section-pad">
@@ -3117,7 +3423,7 @@
             <span class="eyebrow-label">NSW Parliament &amp; WSU Business School</span>
           </div>
           <h2 id="heading-recognition" class="section-h2 section-h2-lg">Recognition</h2>
-          <p id="recognitionZoomHint" class="zoom-hint hidden">
+          <p id="recognitionZoomHint" class="zoom-hint">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#B94119" stroke-width="1.75" aria-hidden="true">
               <circle cx="9" cy="9" r="5.5" />
               <path d="M13.5 13.5L17 17" stroke-linecap="round" />
@@ -3127,13 +3433,12 @@
           </p>
         </div>
 
-        <div id="proofPhotosGrid" class="proof-grid">
-          <!-- Photo 1: Certificate of Appreciation (PDF p. 26 left / Drive original 1Yy7m68nw45MR2ULmAXWQznUPWSd-cuJq) -->
+        <div id="proofPhotosGrid" class="proof-grid proof-grid-3 has-loaded">
+          <!-- Photo 1: Certificate of Appreciation (V4 p. 27 left / Drive original 1Yy7m68nw45MR2ULmAXWQznUPWSd-cuJq) -->
           <figure class="proof-photo-card">
             <button
               type="button"
               class="lightbox-trigger card-trigger"
-             
               data-full-src="assets/images/ewa-parliament-certificate-2026-12-11.jpg"
               data-caption="Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
               aria-label="Enlarge photo: Certificate of Appreciation from Hon. Mark Buttigieg MLC, 11 Dec 2026"
@@ -3162,7 +3467,6 @@
             <button
               type="button"
               class="lightbox-trigger card-trigger"
-             
               data-full-src="assets/images/ewa-parliament-group-2026-12-11.jpg"
               data-caption="Enable Women Africa group photo at NSW Parliament"
               aria-label="Enlarge photo: Enable Women Africa group photo at NSW Parliament"
@@ -3186,19 +3490,47 @@
             </figcaption>
           </figure>
 
-          <!-- Photo 3: Legislative Assembly webcast frame (PDF p. 25 right) -->
+          <!-- Photo 3: Legislative Council webcast frame (graceful absence until file supplied; V4 p. 25 has text only) -->
+          <figure class="proof-photo-card" aria-hidden="true">
+            <button
+              type="button"
+              class="lightbox-trigger card-trigger"
+              tabindex="-1"
+              data-full-src="assets/images/parliament-lc-webcast-2026-10-21.jpg"
+              data-caption="Legislative Council webcast — 21 October 2026, Enable Women Africa delegation"
+              aria-label="Enlarge photo: Legislative Council webcast — 21 October 2026, Enable Women Africa delegation"
+            >
+              <div class="ratio-box ratio-4-3">
+                <img
+                  src="assets/images/parliament-lc-webcast-2026-10-21.jpg"
+                  alt="NSW Legislative Council broadcast frame from 21 October 2026 during the welcome for the Enable Women Africa delegation"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                  class="proof-photo-img img-contain"
+                />
+              </div>
+              <span class="enlarge-badge">Enlarge</span>
+            </button>
+            <figcaption class="proof-caption">
+              <p class="proof-caption-title">Legislative Council webcast</p>
+              <p class="proof-caption-sub">21 October 2026 &middot; Enable Women Africa delegation</p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 4: Legislative Assembly webcast frame (V4 p. 26 right) -->
           <figure class="proof-photo-card">
             <button
               type="button"
               class="lightbox-trigger card-trigger"
-             
-              data-full-src="assets/images/parliament-la-webcast-2026-10-21.jpg"
-              data-caption="Legislative Assembly webcast"
-              aria-label="Enlarge photo: Legislative Assembly webcast"
+              data-full-src="assets/images/parliament-la-webcast.jpg"
+              data-caption="Legislative Assembly webcast — 21 October 2026, Enable Women Africa delegation"
+              aria-label="Enlarge photo: Legislative Assembly webcast — 21 October 2026, Enable Women Africa delegation"
             >
               <div class="ratio-box ratio-4-3">
                 <img
-                  src="assets/images/parliament-la-webcast-2026-10-21.jpg"
+                  src="assets/images/parliament-la-webcast.jpg"
                   alt="NSW Legislative Assembly broadcast frame from 21 October 2026 showing Speaker The Hon. Greg Piper and public gallery"
                   width="1280"
                   height="720"
@@ -3217,17 +3549,52 @@
         </div>
 
         <!-- Always visible non-endorsement disclaimer -->
-        <p id="proofDisclaimer" class="disclaimer-line">
+        <p id="proofDisclaimer" class="disclaimer-line with-photos">
           Certificate of Appreciation acknowledging attendance and contribution &mdash; not an award or institutional endorsement.
         </p>
 
-        <!-- Exact Hansard host attributions verified in Master V3 pp. 24-25 (zero unverified Hansard URLs) -->
+        <!-- Exact Hansard host attributions + official NSW Parliament Hansard & webcasts links (allowlist) -->
         <div class="hansard-card">
           <p><span class="hansard-tag">Hansard Record &middot; 21 October 2026</span></p>
           <ul class="hansard-list">
             <li><strong>Legislative Council Hansard:</strong> The President welcomed the Enable Women Africa delegation (including Eyu Jin Hong and Kavini Hansika) as <strong>guests of the Hon. Mark Buttigieg</strong>.</li>
             <li><strong>Legislative Assembly Hansard:</strong> The Speaker welcomed the Enable Women Africa delegation (including Eyu Jin Hong and Kavini Hansika) as <strong>guests of the Member for Liverpool</strong>.</li>
           </ul>
+          <div class="hansard-links">
+            <a
+              href="https://www.parliament.nsw.gov.au/parliamentary-business/hansard/hansard-full-details?id=HANSARD-1820781676-106056&amp;section=HANSARD-1820781676-106068"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              <span>Read Legislative Council Hansard</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://www.parliament.nsw.gov.au/parliamentary-business/hansard/hansard-full-details?id=HANSARD-1323879322-170644&amp;section=HANSARD-1323879322-170649"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              <span>Read Legislative Assembly Hansard</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://www.parliament.nsw.gov.au/webcasts"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              <span>NSW Parliament webcasts</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M7 13L13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div class="posts-wrap">
@@ -3285,7 +3652,7 @@
           </div>
         </div>
 
-        <!-- Master V3 pp. 3, 28 prove filming completed 17 Dec 2026 (email screenshot excluded for privacy) -->
+        <!-- Claude Master V4 pp. 3, 30 prove filming completed 17 Dec 2026 (email screenshot excluded for privacy) -->
         <div class="wsu-video-row">
           <div class="wsu-video-inner">
             <span class="mono-label">Invited WSU video campaign</span>
@@ -3297,7 +3664,7 @@
 
     <!-- ===================================================================== -->
     <!-- 06 EDUCATION & EXPERIENCE (AFTER RECOGNITION)                         -->
-    <!-- Master V3 evidence: pp. 4, 9, 16, 29, 30 (locked BUSM rules win)      -->
+    <!-- Claude Master V4 evidence: pp. 4, 5, 10, 17, 31, 32 (locked BUSM)     -->
     <!-- ===================================================================== -->
     <section id="education-experience" aria-labelledby="heading-education-experience" class="section-band bg-surface-soft">
       <div class="container section-pad">
@@ -3372,7 +3739,7 @@
 
     <!-- ===================================================================== -->
     <!-- 07 TIMELINE (2023–2026) — L->R CHRONOLOGICAL DESKTOP, T->B MOBILE     -->
-    <!-- Master V3 evidence: p. 30 (locked dates preserved pending conflicts)  -->
+    <!-- Claude Master V4 p. 32 (locked dates preserved pending conflicts)     -->
     <!-- ===================================================================== -->
     <section id="timeline" aria-labelledby="heading-timeline" class="section-band bg-paper">
       <div class="container section-pad timeline-pad">
@@ -3430,7 +3797,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 08 CONTACT — MIRRORS MASTER V3 p. 31                                  -->
+    <!-- 08 CONTACT — MIRRORS CLAUDE MASTER V4 p. 33                           -->
     <!-- ===================================================================== -->
     <section id="contact" aria-labelledby="heading-contact" class="bg-surface-soft">
       <div class="container section-pad">
@@ -3560,6 +3927,11 @@
         }
       }
 
+      /* Visible card helper: counts cards that are NOT pending (works before lazy scroll & without JS!) */
+      function isCardVisible(card) {
+        return !card.classList.contains('slot-pending');
+      }
+
       /* -------------------------------------------------------------------
        * 0. Non-Blocking Google Fonts & Timed Force-Reveal Safeguard
        * ------------------------------------------------------------------- */
@@ -3634,8 +4006,6 @@
 
       /* -------------------------------------------------------------------
        * 2. Work Gallery Sections (EWA Subgroups & FlowsGo)
-       *    Keeps typographic strip visible when 0 images load; reveals each
-       *    loaded card, grid, and subgroup heading dynamically as files load.
        * ------------------------------------------------------------------- */
       safeRun('gallery-sections', function () {
         document.querySelectorAll('[data-gallery-section]').forEach(function (section) {
@@ -3644,26 +4014,26 @@
           const emptyStrip = section.querySelector('.gallery-empty-strip');
 
           function syncGallerySection() {
-            let totalLoaded = 0;
+            let totalVisible = 0;
             grids.forEach(function (grid) {
-              const loadedCount = grid.querySelectorAll('.media-card.is-loaded').length;
-              totalLoaded += loadedCount;
-              grid.classList.toggle('has-loaded', loadedCount > 0);
+              const visibleCount = Array.from(grid.querySelectorAll('.media-card')).filter(isCardVisible).length;
+              totalVisible += visibleCount;
+              grid.classList.toggle('has-loaded', visibleCount > 0);
             });
             subgroups.forEach(function (sg) {
-              const loadedCount = sg.querySelectorAll('.media-card.is-loaded').length;
-              sg.classList.toggle('has-loaded', loadedCount > 0);
+              const visibleCount = Array.from(sg.querySelectorAll('.media-card')).filter(isCardVisible).length;
+              sg.classList.toggle('has-loaded', visibleCount > 0);
               const head = sg.querySelector('.subgroup-head');
-              if (head) head.classList.toggle('hidden', loadedCount === 0);
+              if (head) head.classList.toggle('hidden', visibleCount === 0);
 
               const slidesGrid = sg.querySelector('.gallery-grid-slides');
               const liveWrap = sg.querySelector('.live-delivery-wrap');
               if (liveWrap) {
-                const slidesLoaded = slidesGrid ? slidesGrid.querySelectorAll('.media-card.is-loaded').length : 0;
-                liveWrap.classList.toggle('has-siblings', slidesLoaded > 0);
+                const slidesVisible = slidesGrid ? Array.from(slidesGrid.querySelectorAll('.media-card')).filter(isCardVisible).length : 0;
+                liveWrap.classList.toggle('has-siblings', slidesVisible > 0);
               }
             });
-            if (emptyStrip) emptyStrip.classList.toggle('hidden', totalLoaded > 0);
+            if (emptyStrip) emptyStrip.classList.toggle('hidden', totalVisible > 0);
           }
 
           section.querySelectorAll('.media-card').forEach(function (card) {
@@ -3692,14 +4062,15 @@
       });
 
       /* -------------------------------------------------------------------
-       * 3. Outputs Row-Order CSS Grid & Filter Chips
-       *    - Counts ONLY loaded (.is-loaded) tiles.
-       *    - Hides empty category chips; resets active filter cleanly to "all".
+       * 3. Outputs Row-Order CSS Grid, Reel Cards & Filter Chips
+       *    - Filter applies to both #outputsGrid tiles and #outputsReelsBlock.
+       *    - Reel cards keep their Drive MP4 link visible even if cover JPG is absent.
        * ------------------------------------------------------------------- */
       safeRun('outputs-grid', function () {
         const outputsFilterBar = document.getElementById('outputsFilterBar');
         const outputsEmptyStrip = document.getElementById('outputsEmptyStrip');
         const outputsGrid = document.getElementById('outputsGrid');
+        const outputsReelsBlock = document.getElementById('outputsReelsBlock');
         const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
         let currentOutputsFilter = 'all';
 
@@ -3708,37 +4079,43 @@
           filterChips.forEach(function (btn) {
             btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === filter));
           });
-          if (!outputsGrid) return;
-          outputsGrid.querySelectorAll('.output-tile.is-loaded').forEach(function (tile) {
-            const match = filter === 'all' || tile.getAttribute('data-category') === filter;
-            tile.classList.toggle('hidden', !match);
-          });
+          if (outputsGrid) {
+            outputsGrid.querySelectorAll('.output-tile').forEach(function (tile) {
+              if (!isCardVisible(tile)) return;
+              const match = filter === 'all' || tile.getAttribute('data-category') === filter;
+              tile.classList.toggle('hidden', !match);
+            });
+          }
+          if (outputsReelsBlock) {
+            const showReels = filter === 'all' || filter === 'video';
+            outputsReelsBlock.classList.toggle('hidden', !showReels);
+          }
         }
 
         function syncOutputsSection() {
-          if (!outputsGrid) return;
-          const loadedTiles = Array.from(outputsGrid.querySelectorAll('.output-tile.is-loaded'));
-          const hasLoaded = loadedTiles.length > 0;
-          outputsGrid.classList.toggle('has-loaded', hasLoaded);
-          if (outputsFilterBar) outputsFilterBar.classList.toggle('hidden', !hasLoaded);
-          if (outputsEmptyStrip) outputsEmptyStrip.classList.toggle('hidden', hasLoaded);
+          const visibleTiles = outputsGrid ? Array.from(outputsGrid.querySelectorAll('.output-tile')).filter(isCardVisible) : [];
+          const hasTiles = visibleTiles.length > 0;
+          const hasReels = Boolean(outputsReelsBlock);
+          if (outputsGrid) outputsGrid.classList.toggle('has-loaded', hasTiles);
+          if (outputsFilterBar) outputsFilterBar.classList.toggle('hidden', !hasTiles && !hasReels);
+          if (outputsEmptyStrip) outputsEmptyStrip.classList.toggle('hidden', hasTiles || hasReels);
 
-          let activeCategoryHasTiles = currentOutputsFilter === 'all';
+          let activeCategoryHasContent = currentOutputsFilter === 'all';
           filterChips.forEach(function (chip) {
             const cat = chip.getAttribute('data-filter');
             if (cat === 'all') return;
-            const catCount = loadedTiles.filter(function (tile) {
+            const catCount = visibleTiles.filter(function (tile) {
               return tile.getAttribute('data-category') === cat;
-            }).length;
+            }).length + (cat === 'video' && hasReels ? 1 : 0);
             chip.classList.toggle('hidden', catCount === 0);
             if (cat === currentOutputsFilter && catCount > 0) {
-              activeCategoryHasTiles = true;
+              activeCategoryHasContent = true;
             }
           });
 
-          if (hasLoaded && !activeCategoryHasTiles) {
+          if ((hasTiles || hasReels) && !activeCategoryHasContent) {
             applyOutputsFilter('all');
-          } else if (hasLoaded) {
+          } else if (hasTiles || hasReels) {
             applyOutputsFilter(currentOutputsFilter);
           }
         }
@@ -3766,6 +4143,37 @@
           });
         }
 
+        /* Reel cover images: hide only the image button if absent; keep Drive link card always visible */
+        document.querySelectorAll('.reel-card').forEach(function (card) {
+          const btn = card.querySelector('.reel-media-btn');
+          const img = btn ? btn.querySelector('img') : null;
+          const body = card.querySelector('.reel-card-body');
+          if (!btn || !img) return;
+
+          function showReelCover() {
+            btn.classList.remove('slot-pending');
+            btn.classList.add('is-loaded');
+            btn.removeAttribute('aria-hidden');
+            btn.removeAttribute('tabindex');
+            if (body) body.classList.remove('no-media');
+          }
+
+          function hideReelCover() {
+            if (btn.parentNode) btn.parentNode.removeChild(btn);
+            if (body) body.classList.add('no-media');
+          }
+
+          img.addEventListener('load', function () {
+            if (img.naturalWidth > 0) showReelCover();
+            else hideReelCover();
+          });
+          img.addEventListener('error', hideReelCover);
+          if (img.complete) {
+            if (img.naturalWidth > 0) showReelCover();
+            else hideReelCover();
+          }
+        });
+
         filterChips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             applyOutputsFilter(chip.getAttribute('data-filter') || 'all');
@@ -3776,7 +4184,8 @@
       });
 
       /* -------------------------------------------------------------------
-       * 4. Recognition Proof Photos Graceful Absence (0, 1, 2, or 3 cards)
+       * 4. Recognition Proof Photos Graceful Absence (0, 1, 2, 3, or 4 cards)
+       *    Uses 2x2 grid (.proof-grid-4) when all 4 cards are visible.
        *    Non-endorsement disclaimer (#proofDisclaimer) stays ALWAYS visible.
        * ------------------------------------------------------------------- */
       safeRun('recognition-photos', function () {
@@ -3785,18 +4194,19 @@
         const recognitionZoomHint = document.getElementById('recognitionZoomHint');
 
         function syncRecognitionState() {
-          const loadedProof = proofPhotosGrid ? proofPhotosGrid.querySelectorAll('.proof-photo-card.is-loaded').length : 0;
+          const visibleProof = proofPhotosGrid ? Array.from(proofPhotosGrid.querySelectorAll('.proof-photo-card')).filter(isCardVisible).length : 0;
           if (proofPhotosGrid) {
-            proofPhotosGrid.classList.toggle('has-loaded', loadedProof > 0);
-            proofPhotosGrid.classList.toggle('proof-grid-1', loadedProof === 1);
-            proofPhotosGrid.classList.toggle('proof-grid-2', loadedProof === 2);
-            proofPhotosGrid.classList.toggle('proof-grid-3', loadedProof >= 3);
+            proofPhotosGrid.classList.toggle('has-loaded', visibleProof > 0);
+            proofPhotosGrid.classList.toggle('proof-grid-1', visibleProof === 1);
+            proofPhotosGrid.classList.toggle('proof-grid-2', visibleProof === 2);
+            proofPhotosGrid.classList.toggle('proof-grid-3', visibleProof === 3);
+            proofPhotosGrid.classList.toggle('proof-grid-4', visibleProof >= 4);
           }
           if (proofDisclaimer) {
-            proofDisclaimer.classList.toggle('with-photos', loadedProof > 0);
+            proofDisclaimer.classList.toggle('with-photos', visibleProof > 0);
           }
           if (recognitionZoomHint) {
-            recognitionZoomHint.classList.toggle('hidden', loadedProof === 0);
+            recognitionZoomHint.classList.toggle('hidden', visibleProof === 0);
           }
         }
 
@@ -3944,9 +4354,8 @@
         document.addEventListener('click', function (event) {
           const trigger = event.target.closest('.lightbox-trigger');
           if (!trigger || trigger.getAttribute('tabindex') === '-1') return;
-          const card = trigger.closest('.is-loaded');
           const img = trigger.querySelector('img');
-          if (!card || !img || !img.complete || img.naturalWidth === 0) return;
+          if (!img || !img.complete || img.naturalWidth === 0) return;
           const src = trigger.getAttribute('data-full-src');
           const caption = trigger.getAttribute('data-caption') || '';
           if (src) openLightbox(src, caption);
